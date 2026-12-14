@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ali Aliyev</title>
+<meta name="claude:search" content="A personal portfolio website for a data analyst and frontend developer, in English and Azerbaijani with a language switch. Visitors read a short profile, browse work experience on a timeline, open project cards linking to code and live demos, and see skills, education, certificates and contact details. Clean white layout with dark ink, a yellow highlight and an illustrated dashboard beside a portrait. A one-page resume site or developer portfolio.">
+<meta name="description" content="Ali Aliyev — Data Analyst and Frontend Developer based in Baku. SQL, Python, Qlik Sense, Tableau, Power BI, React and Next.js.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--soft:light-dark(#4a5563,#a7b0bb);
+--line:light-dark(#e3e6ea,#262d35);--panel:light-dark(#f3f5f7,#171d23);--slate:light-dark(#3d4f63,#8fa3b8);
+--y:#ffd84a;--yink:#101418}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:28px}
+h3{font-size:18px}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--panel)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+nav b{font-size:17px;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{text-decoration:none;color:var(--soft);font-weight:600;font-size:15px;padding:10px;border-radius:8px;white-space:nowrap;flex:none}
+nav .links a:hover{color:var(--ink);background:var(--panel)}
+@media(max-width:760px){nav .links a:not(.cta){display:none}}
+.cta{background:var(--ink);color:var(--bg)!important}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:10px;padding:3px;flex:none}
+.lang button{border:0;background:none;color:var(--soft);font:700 14px Manrope,sans-serif;min-width:44px;min-height:36px;border-radius:7px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--y);color:var(--yink)}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,6vw,52px);line-height:1.05;letter-spacing:-.02em}
+.role{font-size:clamp(19px,2.2vw,23px);font-weight:600;color:var(--slate);margin:12px 0 20px}
+.lede{font-size:17px;color:var(--soft);max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;color:var(--soft);font-size:15px}
+.facts span{display:flex;align-items:center;gap:7px}
+.facts svg{width:17px;height:17px;flex:none}
+
+.pic{position:relative;aspect-ratio:1/0.92}
+.pic .dash{position:absolute;inset:6% 0 0 18%;width:82%;height:auto}
+.pic .me{position:absolute;left:0;bottom:0;width:42%;border-radius:18px;box-shadow:0 18px 40px -18px rgba(16,20,24,.55);border:5px solid var(--bg)}
+.pic .tag{position:absolute;right:4%;bottom:-4%;background:var(--y);color:var(--yink);padding:14px 18px;border-radius:12px;font-weight:600;font-size:14px;line-height:1.3;box-shadow:0 12px 28px -14px rgba(16,20,24,.5)}
+.pic .tag strong{display:block;font-size:32px;font-weight:800;line-height:1}
+
+.job{display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job .when{color:var(--soft);font-size:15px;font-weight:600}
+.co{color:var(--slate);font-weight:600;margin:4px 0 8px}
+.job p{color:var(--soft);max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span,.chips a{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--panel);color:var(--slate);text-decoration:none}
+.alt .chips span{background:var(--bg)}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr)}}
+
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border-radius:18px;overflow:hidden;background:var(--bg);border:1px solid var(--line);margin-bottom:24px}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat .txt{padding:clamp(22px,3vw,36px)}
+.feat h3{font-size:clamp(24px,3vw,30px);margin:6px 0 12px}
+.feat .vis{background:#101418;padding:24px;display:flex;align-items:center}
+.txt>p{color:var(--soft)}
+ul.pts{margin:14px 0 0;padding-left:20px;color:var(--soft)}
+ul.pts li{margin:4px 0}
+.kicker{font-size:14px;font-weight:700;color:var(--slate)}
+.wide{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card>p{color:var(--soft);font-size:15px}
+.wide .card{padding:clamp(22px,3vw,30px)}
+.wide .card h3{font-size:22px}
+.lk{margin-top:auto;display:flex;flex-wrap:wrap;gap:14px;padding-top:6px}
+.lk a{font-weight:700;font-size:15px;text-decoration:none;border-bottom:2px solid var(--y);padding:6px 0 2px}
+.live{display:inline-block;font-size:12px;font-weight:700;background:var(--y);color:var(--yink);padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:6px}
+.qa{margin-top:28px;padding:22px;border-radius:14px;background:var(--bg);border:1px dashed var(--line)}
+.qa h3{margin-bottom:6px}
+.qa p{color:var(--soft);font-size:15px}
+
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 36px}
+.skills h3{margin-bottom:12px;font-size:17px}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skills li{padding:7px 12px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-weight:500}
+
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.edu{padding:20px 0;border-top:1px solid var(--line)}
+.edu .when{color:var(--soft);font-size:14px;font-weight:600}
+.edu h3{margin:4px 0}
+.edu .co{font-size:15px;margin:0}
+.edu p{color:var(--soft);font-size:15px;margin-top:8px}
+.langs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.langs div{padding:12px 16px;border-radius:10px;background:var(--panel)}
+.alt .langs div{background:var(--bg)}
+.langs b{display:block}
+.langs span{font-size:14px;color:var(--soft)}
+.certs{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 24px}
+.certs li{padding:14px 0;border-top:1px solid var(--line)}
+.certs b{display:block;font-size:15px}
+.certs span{font-size:14px;color:var(--slate);font-weight:600}
+
+.contact{background:#101418;color:#eef1f4}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:820px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.contact h2{margin-bottom:14px}
+.contact p{color:#a7b0bb;max-width:34em}
+.clist{display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 14px 12px 18px;border-radius:12px;background:#1b2229;color:#eef1f4;font-weight:600;min-height:56px}
+.row a{text-decoration:none;overflow-wrap:anywhere}
+a.row:hover{background:#252e37}
+.row svg{width:20px;height:20px;flex:none;color:var(--y)}
+.copy{margin-left:auto;background:var(--y);color:var(--yink);border:0;border-radius:8px;font:700 14px Manrope,sans-serif;padding:0 12px;min-height:40px;min-width:64px;cursor:pointer;flex:none}
+footer{background:#101418;color:#7d8895;font-size:14px;border-top:1px solid #222a32;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <b>Ali Aliyev</b>
+    <div class="links">
+      <a href="#experience" data-k="nExp">Experience</a>
+      <a href="#projects" data-k="nProj">Projects</a>
+      <a href="#skills" data-k="nSk">Skills</a>
+      <a href="#education" data-k="nEdu">Education</a>
+      <a href="#contact" class="cta" data-k="nCon">Contact</a>
+    </div>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" id="l-en" aria-pressed="true">EN</button>
+      <button type="button" id="l-az" aria-pressed="false">AZ</button>
+    </div>
+  </div>
+</nav>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1 data-k="name">Ali Aliyev</h1>
+      <p class="role" data-k="role">Data Analyst &amp; Frontend Developer</p>
+      <p class="lede" data-k="lede">IT graduate and Data Analytics Master's student with hands-on experience in data cleaning, SQL, dashboard development, functional testing and API integration. I turn raw data into clear dashboards and build the web interfaces that put them in front of people.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects" data-k="bProj">See my projects</a>
+        <a class="btn" href="https://www.linkedin.com/in/%C9%99li-%C9%99liyev-a3aa94273" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/ali-aliyevv" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="facts">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-k="city">Baku, Azerbaijan</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c2.8 2 7.2 2 10 0v-4.5"/></svg><span data-k="msc">MSc Data Analytics, UNEC</span></span>
+      </div>
+    </div>
+
+    <div class="pic">
+      <svg class="dash" viewBox="0 0 520 420" role="img" aria-label="Illustrated analytics dashboard">
+        <defs>
+          <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b232b"/><stop offset="1" stop-color="#101418"/></linearGradient>
+          <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd84a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></linearGradient>
+        </defs>
+        <ellipse cx="270" cy="408" rx="230" ry="10" fill="#101418" opacity=".12"/>
+        <rect x="10" y="0" width="500" height="390" rx="20" fill="url(#scr)" stroke="#2c3640" stroke-width="2"/>
+        <circle cx="38" cy="26" r="5" fill="#3d4f63"/><circle cx="56" cy="26" r="5" fill="#3d4f63"/><circle cx="74" cy="26" r="5" fill="#ffd84a"/>
+        <rect x="110" y="20" width="150" height="12" rx="6" fill="#2c3640"/>
+        <g font-family="Manrope,sans-serif">
+          <rect x="34" y="52" width="140" height="70" rx="10" fill="#1f2831"/>
+          <text x="48" y="76" fill="#8fa3b8" font-size="12" font-weight="600">Attrition risk</text>
+          <text x="48" y="106" fill="#ffd84a" font-size="26" font-weight="800">16%</text>
+          <rect x="190" y="52" width="140" height="70" rx="10" fill="#1f2831"/>
+          <text x="204" y="76" fill="#8fa3b8" font-size="12" font-weight="600">Employees</text>
+          <text x="204" y="106" fill="#eef1f4" font-size="26" font-weight="800">1,470</text>
+          <rect x="346" y="52" width="140" height="70" rx="10" fill="#1f2831"/>
+          <text x="360" y="76" fill="#8fa3b8" font-size="12" font-weight="600">Model</text>
+          <text x="360" y="106" fill="#eef1f4" font-size="22" font-weight="800">SHAP</text>
+        </g>
+        <rect x="34" y="138" width="296" height="226" rx="10" fill="#1f2831"/>
+        <g stroke="#2c3640" stroke-width="1"><line x1="54" y1="190" x2="310" y2="190"/><line x1="54" y1="240" x2="310" y2="240"/><line x1="54" y1="290" x2="310" y2="290"/><line x1="54" y1="340" x2="310" y2="340"/></g>
+        <path d="M54 300 C90 290 100 250 135 258 S185 300 215 240 S270 180 310 170 L310 340 L54 340Z" fill="url(#ar)"/>
+        <path d="M54 300 C90 290 100 250 135 258 S185 300 215 240 S270 180 310 170" fill="none" stroke="#ffd84a" stroke-width="3.5" stroke-linecap="round"/>
+        <path d="M54 320 C100 316 130 300 170 304 S250 280 310 262" fill="none" stroke="#8fa3b8" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+        <circle cx="310" cy="170" r="6" fill="#ffd84a" stroke="#1f2831" stroke-width="3"/>
+        <rect x="346" y="138" width="140" height="226" rx="10" fill="#1f2831"/>
+        <g fill="#3d4f63"><rect x="362" y="168" width="108" height="16" rx="4"/><rect x="362" y="200" width="108" height="16" rx="4"/><rect x="362" y="232" width="108" height="16" rx="4"/><rect x="362" y="264" width="108" height="16" rx="4"/><rect x="362" y="296" width="108" height="16" rx="4"/><rect x="362" y="328" width="108" height="16" rx="4"/></g>
+        <g fill="#ffd84a"><rect x="362" y="168" width="96" height="16" rx="4"/><rect x="362" y="200" width="74" height="16" rx="4"/></g>
+        <g fill="#8fa3b8"><rect x="362" y="232" width="58" height="16" rx="4"/><rect x="362" y="264" width="44" height="16" rx="4"/><rect x="362" y="296" width="30" height="16" rx="4"/><rect x="362" y="328" width="20" height="16" rx="4"/></g>
+      </svg>
+      <img class="me" src="photo.jpg" alt="Ali Aliyev" width="410" height="615">
+      <div class="tag"><strong data-k="tagN">5 roles</strong><span data-k="tagT">in data &amp; web since 2025</span></div>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="experience">
+  <div class="wrap">
+    <h2 data-k="nExp">Experience</h2>
+    <div id="jobs"></div>
+  </div>
+</section>
+
+<section class="band alt" id="projects">
+  <div class="wrap">
+    <h2 data-k="nProj">Projects</h2>
+
+    <article class="feat">
+      <div class="txt">
+        <span class="kicker" data-k="krK">Featured · Machine learning · Full stack</span>
+        <h3>KadrRadar</h3>
+        <p data-k="krD">An HR decision-support system that predicts employee attrition. A multi-tenant SaaS platform: each company uploads its own employee data (Excel/CSV) and the system trains a model on that company's data.</p>
+        <ul class="pts" id="krP"></ul>
+        <div class="chips"><span>Python</span><span>Machine learning</span><span>SHAP</span><span>JavaScript</span><span>IBM HR Attrition dataset</span></div>
+        <div class="lk" style="margin-top:18px"><a href="https://github.com/ali-aliyevv/KadrRadar" target="_blank" rel="noopener" data-k="code">Code</a></div>
+      </div>
+      <div class="vis">
+        <svg viewBox="0 0 360 240" width="100%" role="img" aria-label="Illustrated list of employees ranked by attrition risk">
+          <g font-family="Manrope,sans-serif" font-size="13" font-weight="600">
+            <text x="0" y="18" fill="#8fa3b8" data-k="emp">Employee</text><text x="120" y="18" fill="#8fa3b8" data-k="risk">Attrition risk</text>
+            <g id="rows"></g>
+            <text x="0" y="238" fill="#7d8895" font-size="11" font-weight="500" data-k="illus">Illustration, not real data</text>
+          </g>
+        </svg>
+      </div>
+    </article>
+
+    <div class="wide" id="wide"></div>
+    <div class="grid" id="cards"></div>
+
+    <div class="qa">
+      <h3 data-k="qaH">QA &amp; test automation</h3>
+      <p data-k="qaP">A set of repositories from my Software Testing program: UI automation with Selenium, cross-browser checks, API testing, interface testing and pytest suites with HTML reports.</p>
+      <div class="chips" id="qa"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="skills">
+  <div class="wrap">
+    <h2 data-k="nSk">Skills</h2>
+    <div class="skills" id="sk"></div>
+  </div>
+</section>
+
+<section class="band alt" id="education">
+  <div class="wrap two">
+    <div>
+      <h2 data-k="nEdu">Education</h2>
+      <div id="edu"></div>
+      <h3 style="margin-top:28px" data-k="lH">Languages</h3>
+      <div class="langs" id="langs"></div>
+    </div>
+    <div>
+      <h2 data-k="cH">Courses &amp; certificates</h2>
+      <ul class="certs" id="certs"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 data-k="conH">Let's work together</h2>
+      <p data-k="conP">I'm open to Data Analyst, BI and Frontend roles. Reach me by email, phone or LinkedIn.</p>
+    </div>
+    <div class="clist">
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><a href="mailto:alialiyeev.3@gmail.com">alialiyeev.3@gmail.com</a><button class="copy" type="button" data-copy="alialiyeev.3@gmail.com" data-k="copy">Copy</button></div>
+      <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><a href="tel:+994515956552">+994 51 595 65 52</a><button class="copy" type="button" data-copy="+994515956552" data-k="copy">Copy</button></div>
+      <a class="row" href="https://www.linkedin.com/in/%C9%99li-%C9%99liyev-a3aa94273" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/></svg>LinkedIn · Əli Əliyev</a>
+      <a class="row" href="https://github.com/ali-aliyevv" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>github.com/ali-aliyevv</a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Ali Aliyev</span><span data-k="role">Data Analyst &amp; Frontend Developer</span></div></footer>
+
+<script>
+{
+const T={
+en:{name:"Ali Aliyev",nExp:"Experience",nProj:"Projects",nSk:"Skills",nEdu:"Education",nCon:"Contact",role:"Data Analyst & Frontend Developer",
+lede:"IT graduate and Data Analytics Master's student with hands-on experience in data cleaning, SQL, dashboard development, functional testing and API integration. I turn raw data into clear dashboards and build the web interfaces that put them in front of people.",
+bProj:"See my projects",city:"Baku, Azerbaijan",msc:"MSc Data Analytics, UNEC",tagN:"5 roles",tagT:"in data & web since 2025",
+krK:"Featured · Machine learning · Full stack",krD:"An HR decision-support system that predicts employee attrition. A multi-tenant SaaS platform: each company uploads its own employee data (Excel/CSV) and the system trains a model on that company's data.",
+code:"Code",demo:"Live demo",live:"Live",emp:"Employee",risk:"Attrition risk",illus:"Illustration, not real data",
+qaH:"QA & test automation",qaP:"A set of repositories from my Software Testing program: UI automation with Selenium, cross-browser checks, API testing, interface testing and pytest suites with HTML reports.",
+lH:"Languages",cH:"Courses & certificates",conH:"Let's work together",conP:"I'm open to Data Analyst, BI and Frontend roles. Reach me by email, phone or LinkedIn.",copy:"Copy",copied:"Copied",selcopy:"Select it"},
+az:{name:"Əli Əliyev",nExp:"Təcrübə",nProj:"Layihələr",nSk:"Bacarıqlar",nEdu:"Təhsil",nCon:"Əlaqə",role:"Data Analitik və Frontend Developer",
+lede:"İnformasiya texnologiyaları məzunu və Data Analitika üzrə magistrant. Data təmizlənməsi, SQL, dashboard hazırlanması, funksional testləşdirmə və API inteqrasiyası üzrə praktiki təcrübəm var. Xam datanı aydın dashboard-lara çevirir, onları istifadəçiyə çatdıran veb interfeysləri qururam.",
+bProj:"Layihələrə bax",city:"Bakı, Azərbaycan",msc:"Data Analitika üzrə magistratura, UNEC",tagN:"5 vəzifə",tagT:"2025-dən data və veb sahəsində",
+krK:"Əsas layihə · Maşın öyrənməsi · Full stack",krD:"İşçi axınını proqnozlaşdıran HR qərar dəstək sistemi. Çox-şirkətli (multi-tenant) SaaS platforması: hər şirkət öz işçi datasını (Excel/CSV) yükləyir və sistem məhz o şirkətin datası üzərində model öyrədir.",
+code:"Kod",demo:"Canlı demo",live:"Canlı",emp:"İşçi",risk:"Ayrılma riski",illus:"İllüstrasiyadır, real data deyil",
+qaH:"QA və test avtomatlaşdırması",qaP:"Software Testing proqramından repolar: Selenium ilə UI avtomatlaşdırması, cross-browser yoxlamalar, API testləri, interfeys testləri və HTML hesabatlı pytest dəstləri.",
+lH:"Dillər",cH:"Kurslar və sertifikatlar",conH:"Birlikdə işləyək",conP:"Data Analitik, BI və Frontend vəzifələrinə açığam. Email, telefon və ya LinkedIn vasitəsilə əlaqə saxlayın.",copy:"Kopyala",copied:"Kopyalandı",selcopy:"Seçib kopyalayın"}
+};
+
+const krP={en:[["Who","is at risk and how much: probability and risk level"],["Why",": every prediction is explained with SHAP, with concrete HR recommendations"],["What it costs",": expected loss in manats and a scenario simulator for the net benefit of an intervention"]],
+az:[["Kim","risk altındadır və nə dərəcədə: ehtimal və risk səviyyəsi"],["Niyə",": hər proqnoz SHAP ilə izah olunur, konkret HR tövsiyələri verilir"],["Nəyə başa gələ bilər",": gözlənilən itki manatla və tədbirin xalis faydası üçün ssenari simulyatoru"]]};
+
+const jobs=[
+ {w:["Jul – Sep 2026","İyul – Sentyabr 2026"],r:["Data Analyst Intern","Data Analitik (təcrübəçi)"],c:["BESTCOMP GROUP · “Digital Bridge”, AZCON Holding","BESTCOMP GROUP · “Digital Bridge”, AZCON Holding"],
+  d:["Collect, clean and process data from multiple sources for business analysis. Run data validation and quality checks, write T-SQL queries for extraction and analysis, and build interactive dashboards and reports in Qlik Sense and QlikView. Apply statistical analysis to find trends and business insights.",
+     "Biznes analizi üçün müxtəlif mənbələrdən datanın toplanması, təmizlənməsi və emalı. Data validasiyası və keyfiyyət yoxlamaları, T-SQL sorğuları ilə datanın çıxarılması və analizi, Qlik Sense və QlikView-da interaktiv dashboard və hesabatların hazırlanması. Trendləri və biznes nəticələrini tapmaq üçün statistik analiz."],t:["T-SQL","Qlik Sense","QlikView","Statistics"]},
+ {w:["Mar – Jul 2026","Mart – İyul 2026"],r:["Python Instructor & Mentor","Python təlimçisi və mentor"],c:["Data Science Academy","Data Science Academy"],
+  d:["Taught Python courses covering core programming and OOP. Guided students in applying Python to real-world data analysis, mentored practical projects, and reviewed assignments with technical feedback on code quality and problem-solving.",
+     "Proqramlaşdırmanın əsasları və OOP üzrə Python kursları keçdim. Tələbələrə Python-u real data analizi tapşırıqlarında tətbiq etməyə kömək etdim, praktiki layihələrə mentorluq etdim, tapşırıqları yoxlayıb kod keyfiyyəti üzrə texniki rəy verdim."],t:["Python","OOP","Mentoring"]},
+ {w:["Mar – Jul 2026","Mart – İyul 2026"],r:["Data Analyst Intern","Data Analitik (təcrübəçi)"],c:["QSS Analytics","QSS Analytics"],
+  d:["Cleaned and preprocessed datasets with Python, supported exploratory data analysis to identify trends, and built visualizations in Tableau for analytical reporting with the analytics team.",
+     "Python ilə datasetlərin təmizlənməsi və ilkin emalı, trendləri aşkar etmək üçün kəşfiyyat xarakterli data analizi (EDA), analitika komandası ilə birlikdə hesabatlar üçün Tableau-da vizuallaşdırmalar."],t:["Python","EDA","Tableau"]},
+ {w:["Aug – Nov 2025","Avqust – Noyabr 2025"],r:["Frontend Developer","Frontend Developer"],c:["SinapsMed","SinapsMed"],
+  d:["Built and maintained web application modules with React.js and Next.js. Implemented server-side rendering and API routes, integrated APIs, and optimized components for performance and SEO with backend and UI/UX teams.",
+     "React.js və Next.js ilə veb tətbiq modullarının hazırlanması və dəstəklənməsi. Server-side rendering (SSR) və API route-ların qurulması, API inteqrasiyası, backend və UI/UX komandaları ilə birlikdə performans və SEO optimallaşdırması."],t:["React.js","Next.js","SSR","REST API"]},
+ {w:["Feb – Jul 2025","Fevral – İyul 2025"],r:["Frontend Developer","Frontend Developer"],c:["MS MMC","MS MMC"],
+  d:["Developed responsive frontend features with TypeScript, Shadcn UI, Hero UI and Tailwind CSS. Built user-friendly UI components and real-time communication with SignalR in an Agile team.",
+     "TypeScript, Shadcn UI, Hero UI və Tailwind CSS ilə responsiv frontend funksiyaları. Agile komandada istifadəçi dostu UI komponentləri və SignalR ilə real-time ünsiyyət."],t:["TypeScript","Tailwind CSS","SignalR","Agile"]}
+];
+
+const gh='https://github.com/ali-aliyevv/';
+const wide=[
+ {n:"Chat App",r:"Chat-App",l:"https://chat-app-nine-peach-92.vercel.app",
+  d:["A real-time messenger in the spirit of WhatsApp, with its own Node.js backend. Users create rooms and invite others with a QR code or a shareable link: whoever scans it signs in and lands straight in that room.",
+     "WhatsApp-a bənzər real-time messenjer, öz Node.js backend-i ilə. İstifadəçi otaq yaradır və QR kod və ya paylaşılan link ilə dəvət edir: QR-ı skan edən şəxs daxil olan kimi birbaşa həmin otağa düşür."],
+  p:[["Rooms with QR-code and link invites (signed, expiring invite tokens)","Text and voice messages, files, stickers, emoji, replies, edit and delete","Read receipts, typing indicator and online presence","Audio and video calls over WebRTC, with call history","Status stories with viewer list, push notifications","Email OTP sign-up, JWT sessions, AZ / EN / RU interface, light and dark theme"],
+     ["QR kod və link ilə dəvət olunan otaqlar (imzalı, müddətli dəvət tokenləri)","Mətn və səsli mesajlar, fayllar, stikerlər, emoji, cavab, redaktə və silmə","Oxundu işarəsi, “yazır...” göstəricisi və onlayn status","WebRTC ilə səsli və görüntülü zənglər, zəng tarixçəsi","Baxanların siyahısı ilə status (story), push bildirişlər","Email OTP ilə qeydiyyat, JWT sessiyalar, AZ / EN / RU interfeys, açıq və tünd tema"]],
+  t:["React","Vite","Node.js","Express","Socket.IO","WebRTC","SQLite","Web Push","JWT"]},
+ {n:"BarberShop App",r:"BarberShop-App",l:"https://barber-shop-app-sable.vercel.app",
+  d:["A booking system for a barber shop. Customers reserve a slot by service, barber, date and time, and every barber has a profile. An admin page gives the shop its monthly totals.",
+     "Bərbərxana üçün rezervasiya sistemi. Müştəri xidmət, bərbər, tarix və saat seçərək yer tutur, hər bərbərin öz profili var. Admin səhifəsi aylıq yekun hesabatı göstərir."],
+  p:[["Online booking that blocks double bookings and barbers' days off","Barber profiles with photos, service list with prices","Email OTP sign-up; customers see, reschedule and add bookings to Google Calendar","Card payment with Stripe","Admin panel: monthly and daily revenue, active bookings, today's queue","Admin manages services, barbers and their days off"],
+     ["Eyni vaxta ikiqat rezervasiyanın və bərbərin istirahət gününün qarşısını alan onlayn yazılış","Şəkilli bərbər profilləri, qiymətləri ilə xidmətlər siyahısı","Email OTP ilə qeydiyyat; müştəri rezervasiyalarını görür, vaxtını dəyişir və Google Calendar-a əlavə edir","Stripe ilə kartla ödəniş","Admin paneli: aylıq və günlük gəlir, aktiv rezervasiyalar, bu günün növbəsi","Admin xidmətləri, bərbərləri və onların istirahət günlərini idarə edir"]],
+  t:["React","TypeScript","Tailwind CSS","Framer Motion","Node.js","Express","SQLite","Stripe","Nodemailer"]}
+];
+const projects=[
+ {n:"Nanokompozit EMI Shielding Designer",r:"Nanokompozit-EMI-Shielding-Designer",l:"https://ali-aliyevv--nanokompozit-emi-shielding-designer-app-zqn6vn.streamlit.app/",
+  d:["Interactive Python app that models how well nanocomposite materials shield against electromagnetic radiation. Compare compositions, change thickness and filler percentage, get an optimal design and animated charts.",
+     "Nanokompozit materialların elektromaqnit şüalanmaya qarşı qoruma qabiliyyətini modelləşdirən interaktiv Python tətbiqi. Tərkibləri müqayisə edin, qalınlığı və nanofiller faizini dəyişin, optimal dizayn və animasiyalı qrafiklər alın."],t:["Python","Streamlit","Modeling"]},
+ {n:"MagCool Pro",r:"MagCool-Pro",l:"",
+  d:["Decision-support prototype for magnetic refrigeration materials: analyses and compares materials, scores risks, calculates energy savings and presents the results visually.",
+     "Maqnit soyutma materialları üçün qərar dəstək sistemi prototipi: materialları analiz və müqayisə edir, riskləri qiymətləndirir, enerji qənaətini hesablayır və nəticələri vizual göstərir."],t:["Python","Data analysis","Visualization"]},
+ {n:"Weather App",r:"weather-app",l:"https://weather-app-five-omega-17.vercel.app",
+  d:["Next.js 14 weather app with server-side API routes that keep the API key hidden. City search suggestions, current-location weather and forecasts from OpenWeather, cached with React Query.",
+     "Server tərəfli API route-lar ilə API açarını gizli saxlayan Next.js 14 hava tətbiqi. Şəhər axtarışı təklifləri, cari məkanın havası və OpenWeather proqnozları, React Query ilə keşləmə."],t:["Next.js","TypeScript","React Query","Tailwind"]},
+ {n:"Final Project",r:"Final-Project",l:"",
+  d:["Full web application built with C# on the server side and HTML, CSS and JavaScript on the front end.",
+     "Server tərəfi C#, ön tərəfi HTML, CSS və JavaScript ilə qurulmuş tam veb tətbiq."],t:["C#","HTML/CSS","JavaScript"]},
+ {n:"SikayetVar",r:"SikayetVar",l:"",
+  d:["Main page of a complaint-platform website, built with Next.js and TypeScript.",
+     "Şikayət platforması saytının əsas səhifəsi, Next.js və TypeScript ilə."],t:["Next.js","TypeScript"]}
+];
+const sk=[
+ [["Data & analytics","Data və analitika"],["SQL (T-SQL, MySQL)","Python","Pandas","EDA","Statistical analysis","Machine learning"]],
+ [["BI & visualization","BI və vizuallaşdırma"],["Qlik Sense","QlikView","Tableau","Power BI","Excel"]],
+ [["Frontend","Frontend"],["React.js","Next.js","TypeScript","Tailwind CSS","Shadcn UI","SignalR"]],
+ [["Backend & real-time","Backend və real-time"],["Node.js","Express","Socket.IO","WebRTC","SQLite","REST API"]],
+ [["Testing & process","Testləşdirmə və proses"],["Functional testing","Postman","Jira","Selenium","pytest","BPMN","Documentation"]],
+ [["Soft skills","Şəxsi bacarıqlar"],[["Analytical thinking","Analitik düşüncə"],["Problem-solving","Problem həlli"],["Systems thinking","Sistemli düşüncə"],["Communication","Ünsiyyət"],["Stress tolerance","Stresə davamlılıq"],["Willingness to learn","Öyrənməyə həvəs"]]]
+];
+const edu=[
+ [["2025 – present","2025 – hazırda"],["Master's Degree in Data Analytics","Data Analitika üzrə magistr"],["Azerbaijan State University of Economics","Azərbaycan Dövlət İqtisad Universiteti (UNEC)"],
+  ["Data analysis, statistical methods, data visualization and analytical techniques; practical work in data processing, exploratory analysis and data-driven decision-making.","Data analizi, statistik metodlar, data vizuallaşdırması və analitik üsullar; data emalı, kəşfiyyat analizi və dataya əsaslanan qərarvermə üzrə praktiki iş."]],
+ [["2021 – 2025","2021 – 2025"],["Bachelor's Degree in Information Technology","İnformasiya texnologiyaları üzrə bakalavr"],["Azerbaijan State Oil and Industry University","Azərbaycan Dövlət Neft və Sənaye Universiteti"],
+  ["Programming, databases, software development and information technologies, with a strong base in problem-solving and software engineering.","Proqramlaşdırma, verilənlər bazaları, proqram təminatının hazırlanması və informasiya texnologiyaları; problem həlli və proqram mühəndisliyində möhkəm baza."]]
+];
+const langs=[[["Azerbaijani","Azərbaycan dili"],["Native","Ana dili"]],[["Turkish","Türk dili"],["Fluent","Sərbəst"]],[["English","İngilis dili"],["Upper intermediate · IELTS 6.0","Upper intermediate · IELTS 6.0"]]];
+const certs=[[["“Digital Bridge” Summer Internship, Data Analytics","“Digital Bridge” yay təcrübə proqramı, Data Analitika"],"AZCON Holding"],[["AI Fundamentals"],"Google"],[["Foundations: Data, Data, Everywhere"],"Google"],[["Machine Learning with Python"],"IBM"],[["Advanced Data Analysis and Collaboration in Qlik Sense"],"Coursera"],[["Software Testing (256 hours)","Software Testing (256 saat)"],"Algorithmics Global"],[["Introduction to SQL"],"Simplilearn"],[["Python – Introduction to Pandas and DataFrames"],"Skillsoft"],[["Full Stack Web Development"],"MilliSoft"],[["IELTS Academic, band 6.0 (B2)","IELTS Academic, 6.0 bal (B2)"],"Barattson"]];
+const risk=[["0412",.86,"#ffd84a"],["1187",.71,"#ffd84a"],["0093",.54,"#8fa3b8"],["0758",.38,"#8fa3b8"],["1320",.22,"#3d4f63"],["0641",.12,"#3d4f63"]];
+
+const $=id=>document.getElementById(id);
+const pick=(a,i)=>Array.isArray(a)?(a[i]??a[0]):a;
+const chips=a=>'<div class="chips">'+a.map(t=>`<span>${t}</span>`).join('')+'</div>';
+const links=(r,l,s)=>`<div class="lk"><a href="${gh+r}" target="_blank" rel="noopener">${s.code}</a>${l?`<a href="${l}" target="_blank" rel="noopener">${s.demo}</a>`:''}</div>`;
+const title=(n,l,s)=>`<h3>${n}${l?`<span class="live">${s.live}</span>`:''}</h3>`;
+
+$('qa').innerHTML=["Seleniumtask","Cross-testing","ApiTesting","Interface-Testing","Reddit-Pytest","Pytest_App_Testing","Html-Report"].map(r=>`<a href="${gh+r}" target="_blank" rel="noopener">${r}</a>`).join('');
+
+function render(lang){
+  const i=lang==='az'?1:0,s=T[lang];
+  document.documentElement.lang=lang;
+  for(const el of document.querySelectorAll('[data-k]'))if(s[el.dataset.k])el.textContent=s[el.dataset.k];
+  $('l-en').setAttribute('aria-pressed',String(!i));$('l-az').setAttribute('aria-pressed',String(!!i));
+  $('krP').innerHTML=krP[lang].map(([b,t])=>`<li><b>${b}</b> ${t}</li>`).join('');
+  $('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${j.w[i]}</div><div><h3>${j.r[i]}</h3><div class="co">${j.c[i]}</div><p>${j.d[i]}</p>${chips(j.t)}</div></div>`).join('');
+  $('wide').innerHTML=wide.map(p=>`<article class="card">${title(p.n,p.l,s)}<p>${p.d[i]}</p><ul class="pts">${p.p[i].map(x=>`<li>${x}</li>`).join('')}</ul>${chips(p.t)}${links(p.r,p.l,s)}</article>`).join('');
+  $('cards').innerHTML=projects.map(p=>`<article class="card">${title(p.n,p.l,s)}<p>${p.d[i]}</p>${chips(p.t)}${links(p.r,p.l,s)}</article>`).join('');
+  $('sk').innerHTML=sk.map(([h,a])=>`<div><h3>${h[i]}</h3><ul>${a.map(x=>`<li>${pick(x,i)}</li>`).join('')}</ul></div>`).join('');
+  $('edu').innerHTML=edu.map(e=>`<div class="edu"><div class="when">${e[0][i]}</div><h3>${e[1][i]}</h3><div class="co">${e[2][i]}</div><p>${e[3][i]}</p></div>`).join('');
+  $('langs').innerHTML=langs.map(([n,l])=>`<div><b>${n[i]}</b><span>${l[i]}</span></div>`).join('');
+  $('certs').innerHTML=certs.map(([n,o])=>`<li><b>${pick(n,i)}</b><span>${o}</span></li>`).join('');
+  $('rows').innerHTML=risk.map(([n,v,c],k)=>{const y=44+k*32;return `<text x="0" y="${y+12}" fill="#eef1f4">${s.emp} ${n}</text><rect x="120" y="${y}" width="200" height="16" rx="4" fill="#1f2831"/><rect x="120" y="${y}" width="${200*v}" height="16" rx="4" fill="${c}"/><text x="${130+200*v}" y="${y+13}" fill="#a7b0bb" font-size="12">${Math.round(v*100)}%</text>`}).join('');
+  try{localStorage.setItem('lang',lang)}catch(e){}
+}
+
+let start='en';
+try{start=localStorage.getItem('lang')||((navigator.language||'').startsWith('az')?'az':'en')}catch(e){}
+render(start);
+$('l-en').addEventListener('click',()=>render('en'));
+$('l-az').addEventListener('click',()=>render('az'));
+
+for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',async()=>{
+  const s=T[document.documentElement.lang];
+  try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent=s.copied}catch(e){b.textContent=s.selcopy}
+  setTimeout(()=>b.textContent=T[document.documentElement.lang].copy,1800);
+});
+}
+</script>
+</body>
+</html>
