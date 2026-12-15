@@ -1,0 +1,20 @@
+Copyright (c) 2026 Ali Aliyev. All rights reserved.
+
+This repository holds the source code and content of Ali Aliyev's personal
+portfolio website (https://ali-aliyevv.github.io): the code, design, text,
+photographs, CV and other files.
+
+You may view this repository and visit the website. No other permission is
+granted. You may not copy, modify, distribute, publish, sell or reuse any part
+of this repository, in whole or in part, without prior written permission from
+the copyright holder. The only exception is what GitHub's Terms of Service
+already allow for public repositories, such as viewing and forking on GitHub.
+
+To ask for permission, write to alialiyeev.3@gmail.com.
+
+Third-party components are not covered by this notice and keep their own
+licenses:
+- three.js, loaded from cdnjs: MIT License
+- Inter, JetBrains Mono and Unbounded fonts, loaded from Google Fonts:
+  SIL Open Font License 1.1
+- Weather data from Open-Meteo.com: CC BY 4.0
