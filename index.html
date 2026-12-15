@@ -696,6 +696,73 @@ a.crow:hover{border-color:rgba(143,211,255,.45);background:rgba(16,20,34,.92)}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+/* ---------- portfolio assistant ---------- */
+.aib-fab{position:fixed;right:18px;bottom:18px;z-index:58;display:flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 8px;border:1px solid rgba(143,211,255,.3);border-radius:999px;background:rgba(10,13,24,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);font:600 13px var(--fm);letter-spacing:.02em;cursor:pointer;box-shadow:0 16px 40px -14px rgba(77,125,255,.7);transition:transform .35s var(--ease),border-color .3s,opacity .3s}
+.aib-fab:hover{transform:translateY(-2px);border-color:rgba(143,211,255,.65)}
+.aib-fab:focus-visible,.aib-w button:focus-visible,.aib-w a:focus-visible,.aib-t:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.aib-orb{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:conic-gradient(from 210deg,var(--blue),var(--ice),var(--ember),var(--blue))}
+.aib-orb::before{content:"";position:absolute;inset:2px;border-radius:50%;background:#0a0d18}
+.aib-orb::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid rgba(143,211,255,.5);animation:aibP 2.6s var(--ease) infinite}
+.aib-orb svg{position:relative;width:18px;height:18px;color:var(--ice)}
+.aib-fab[aria-expanded=true] .aib-orb::after{animation:none;opacity:0}
+@keyframes aibP{0%{transform:scale(.9);opacity:.9}70%,100%{transform:scale(1.35);opacity:0}}
+.aib-t{position:fixed;right:18px;bottom:84px;z-index:58;max-width:250px;padding:11px 15px;border:1px solid rgba(143,211,255,.28);border-radius:16px 16px 4px 16px;background:rgba(10,13,24,.94);color:var(--ink);font:500 13.5px/1.45 var(--fb);text-align:left;cursor:pointer;box-shadow:0 18px 40px -16px #000;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.aib-t.on{opacity:1;transform:none;pointer-events:auto}
+.aib-w{position:fixed;right:18px;bottom:84px;z-index:58;display:flex;flex-direction:column;width:min(392px,calc(100vw - 24px));height:min(610px,calc(100vh - 112px));border:1px solid rgba(143,211,255,.22);border-radius:22px;background:rgba(8,10,19,.95);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 34px 90px -26px #000;overflow:hidden;transform-origin:100% 100%;opacity:0;visibility:hidden;transform:translateY(14px) scale(.97);transition:opacity .3s var(--ease),transform .3s var(--ease),visibility .3s}
+.aib-w.on{opacity:1;visibility:visible;transform:none}
+.aib-h{display:flex;align-items:center;gap:11px;padding:13px 12px 12px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,rgba(77,125,255,.12),transparent)}
+.aib-av{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:1px solid rgba(143,211,255,.35)}
+.aib-ht{flex:1;min-width:0;display:grid;gap:2px}
+.aib-ht b{font:600 14px var(--fd);letter-spacing:.01em}
+.aib-ht span{display:flex;align-items:center;gap:6px;color:var(--mute);font:500 11px var(--fm)}
+.aib-ht i{width:7px;height:7px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 3px rgba(61,220,151,.15)}
+.aib-ib{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--mute);cursor:pointer;transition:background .2s,color .2s}
+.aib-ib:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.aib-ib svg{width:18px;height:18px}
+.aib-log{position:relative;flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 14px 8px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(150,180,255,.2) transparent}
+.aib-m{max-width:90%;padding:10px 13px;border-radius:16px;font:400 14px/1.55 var(--fb);overflow-wrap:anywhere;animation:aibIn .35s var(--ease)}
+@keyframes aibIn{from{opacity:0;transform:translateY(6px)}}
+.aib-m.bot{align-self:flex-start;border:1px solid var(--line);border-bottom-left-radius:6px;background:rgba(150,180,255,.06);color:var(--ink)}
+.aib-m.me{align-self:flex-end;border-bottom-right-radius:6px;background:linear-gradient(135deg,var(--blue),#6c5cff);color:#fff}
+.aib-m p{margin:0 0 7px}.aib-m p:last-child,.aib-m ul:last-child{margin-bottom:0}
+.aib-m ul{margin:6px 0 8px;padding-left:18px}.aib-m li{margin:4px 0}
+.aib-m b{font-weight:600}.aib-m a{color:var(--ice);text-underline-offset:2px}
+.aib-m .aib-mu{color:var(--mute);font-size:12.5px}
+.aib-m kbd,.aib-m code{padding:1px 6px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.05);font:500 12px var(--fm)}
+.aib-tag{display:inline-block;margin-bottom:6px;padding:2px 7px;border-radius:6px;background:rgba(255,122,61,.13);color:var(--ember2);font:600 10px var(--fm);letter-spacing:.08em;text-transform:uppercase}
+.aib-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.aib-acts a,.aib-acts button{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border:1px solid rgba(143,211,255,.3);border-radius:999px;background:rgba(143,211,255,.07);color:var(--ice);font:600 12px var(--fm);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s}
+.aib-acts a:hover,.aib-acts button:hover{background:rgba(143,211,255,.16);border-color:rgba(143,211,255,.6)}
+.aib-dots{display:flex;gap:4px;padding:4px 2px}
+.aib-dots i{width:7px;height:7px;border-radius:50%;background:var(--ice);opacity:.35;animation:aibD 1.1s infinite}
+.aib-dots i:nth-child(2){animation-delay:.15s}.aib-dots i:nth-child(3){animation-delay:.3s}
+@keyframes aibD{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.aib-s{display:flex;gap:6px;padding:8px 12px 4px;overflow-x:auto;scrollbar-width:none}
+.aib-s::-webkit-scrollbar{display:none}
+.aib-s button{flex:none;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);color:var(--mute);font:500 12.5px var(--fb);white-space:nowrap;cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.aib-s button:hover{border-color:rgba(143,211,255,.5);background:rgba(143,211,255,.07);color:var(--ink)}
+.aib-f{display:flex;gap:8px;padding:8px 12px 6px}
+.aib-f input{flex:1;min-width:0;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.04);color:var(--ink);font:400 15px var(--fb);outline:none;transition:border-color .2s}
+.aib-f input:focus{border-color:rgba(143,211,255,.55)}
+.aib-f input::placeholder{color:var(--dim)}
+.aib-f button{flex:none;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--ember),var(--ember2));color:#1a0800;cursor:pointer;transition:opacity .2s}
+.aib-f button:disabled{opacity:.45;cursor:default}
+.aib-f button svg{width:20px;height:20px}
+.aib-n{margin:0;padding:0 14px 10px;color:var(--dim);font:500 10.5px/1.4 var(--fm)}
+@media(max-width:560px){
+  .aib-fab{right:12px;bottom:12px;width:54px;padding:0;justify-content:center}
+  .aib-fab .aib-lb{display:none}
+  .aib-t{right:12px;bottom:76px}
+  .aib-w{right:8px;left:8px;bottom:8px;width:auto;height:min(86vh,calc(100vh - 16px));height:min(86dvh,calc(100dvh - 16px));border-radius:20px}
+  .aib-w.on~.aib-fab{opacity:0;pointer-events:none}
+}
+.menu.open~.aib-fab,.menu.open~.aib-t{opacity:0;pointer-events:none}
+.zen .aib-fab,.zen .aib-w,.zen .aib-t,.touring .aib-fab,.touring .aib-w,.touring .aib-t{opacity:0;visibility:hidden;pointer-events:none}
+.aib-w:focus{outline:none}
+@media(prefers-reduced-motion:reduce){.aib-fab,.aib-w,.aib-t{transition:none}.aib-orb::after,.aib-dots i,.aib-m{animation:none}}
+@media print{.aib-fab,.aib-w,.aib-t{display:none!important}}
+</style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true">
@@ -1302,6 +1369,20 @@ a.crow:hover{border-color:rgba(143,211,255,.45);background:rgba(16,20,34,.92)}
 </div>
 
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<button type="button" class="aib-t" id="ait" tabindex="-1" aria-hidden="true"></button>
+<section class="aib-w" id="aiw" role="dialog" aria-labelledby="aiwT" aria-hidden="true" tabindex="-1">
+  <header class="aib-h">
+    <img class="aib-av" src="photo.jpg" alt="" width="40" height="40" loading="lazy">
+    <div class="aib-ht"><b id="aiwT">Ali's assistant</b><span><i aria-hidden="true"></i><em id="aiwS">Instant answers about Ali</em></span></div>
+    <button type="button" class="aib-ib" id="air" aria-label="Start over"><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+    <button type="button" class="aib-ib" id="aix" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="aib-log" id="aim" role="log" aria-live="polite"></div>
+  <div class="aib-s" id="ais"></div>
+  <form class="aib-f" id="aif" autocomplete="off"><input id="aii" type="text" maxlength="400" enterkeyhint="send" aria-label="Your question"><button type="submit" id="aisb" aria-label="Send"><svg aria-hidden="true"><use href="#i-arr"/></svg></button></form>
+  <p class="aib-n" id="ain"></p>
+</section>
+<button type="button" class="aib-fab" id="aib" aria-expanded="false" aria-controls="aiw"><span class="aib-orb" aria-hidden="true"><svg><use href="#i-star"/></svg></span><span class="aib-lb" id="aibL">Ask AI</span></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -2498,6 +2579,339 @@ function fxTick(now){
   }
 }
 
+/* ---------- portfolio assistant: answers from this page first, a free AI model only as a fallback ---------- */
+const BOT=(()=>{
+  const fab=$('#aib'),pan=$('#aiw'),log=$('#aim'),form=$('#aif'),inp=$('#aii'),sendB=$('#aisb'),sug=$('#ais'),tease=$('#ait');
+  if(!fab||!pan||!log||!form||!inp||!sug)return {lang(){}};
+  const AI_URL='https://text.pollinations.ai/openai',AI_MODEL='openai-fast',AI_GAP=46e3;
+  const PH='+994 51 595 65 52';
+  let isOpen=false,busy=false,started=false,aiAt=0,curChips=null;
+  const hist=[];
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const t2=(l,en,az)=>l==='az'?az:en;
+  const A=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+' ↗</a>';
+  const li=a=>'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  const P=s=>'<p>'+s+'</p>',M=s=>'<p class="aib-mu">'+s+'</p>';
+  const tl=(l,k)=>{const d=T[l]||T.en;const v=d[k]!=null?d[k]:T.en[k];return v==null?'':plain(Array.isArray(v)?v.join(' '):String(v));};
+
+  /* interface words */
+  const UI={
+    en:{fab:'Ask AI',title:"Ali's assistant",sub:'Instant answers about Ali',ph:'Ask about skills, projects, CV…',send:'Send',close:'Close',reset:'Start over',q:'Your question',
+      note:'Answers come from this site. A free AI model (Pollinations) handles questions outside it.',tease:'👋 Questions about Ali? Ask me.',
+      hi:'<p>Hi! I’m Ali’s portfolio assistant.</p><p>Ask me about his experience, projects, skills or how to reach him, or tap a topic below.</p>'},
+    az:{fab:'AI-dan soruş',title:'Əlinin köməkçisi',sub:'Əli haqqında dərhal cavablar',ph:'Bacarıqlar, layihələr, CV…',send:'Göndər',close:'Bağla',reset:'Yenidən başla',q:'Sualınız',
+      note:'Cavablar bu saytdan götürülür. Saytda olmayan suallara pulsuz AI modeli (Pollinations) cavab verir.',tease:'👋 Əli haqqında sualınız var? Soruşun.',
+      hi:'<p>Salam! Mən Əlinin portfolio köməkçisiyəm.</p><p>Onun təcrübəsi, layihələri, bacarıqları və əlaqə məlumatları haqqında soruşa və ya aşağıdakı mövzulardan birini seçə bilərsiniz.</p>'}
+  };
+  const ui=k=>(UI[L]||UI.en)[k];
+
+  /* quick-reply chips: id = intent */
+  const CH={
+    about:['Who is Ali?','Əli kimdir?'],exp:['Experience','Təcrübəsi'],proj:['Projects','Layihələri'],skills:['Skills','Bacarıqları'],
+    edu:['Education','Təhsili'],certs:['Certificates','Sertifikatları'],langs:['Languages','Dilləri'],contact:['Contact','Əlaqə'],
+    cv:['Get the CV','CV'],hire:['Open to work?','İşə açıqdır?'],why:['Why Ali?','Niyə Əli?'],tour:['60-second tour','60 saniyəlik tur'],
+    weather:['Weather in Baku','Bakıda hava'],time:['Time in Baku','Bakıda saat'],where:['Where is he based?','Harada yaşayır?'],
+    github:['Latest GitHub repos','Son GitHub repoları'],fun:['Hidden extras','Gizli funksiyalar'],help:['What can you do?','Nə edə bilərsən?'],
+    s_python:['Python?','Python?'],s_sql:['SQL?','SQL?'],s_bi:['BI dashboards?','BI dashboard-lar?'],s_ml:['Machine learning?','Maşın öyrənməsi?'],
+    s_web:['Frontend?','Frontend?'],s_backend:['Backend?','Backend?'],
+    p_kadrradar:['KadrRadar','KadrRadar'],p_chat:['Chat App','Chat App'],p_barbershop:['BarberShop App','BarberShop App'],p_emi:['EMI Designer','EMI Designer'],
+    p_magcool:['MagCool Pro','MagCool Pro'],p_weather:['Weather App','Weather App'],p_qa:['QA & testing','QA və testlər']
+  };
+  const START=['about','exp','proj','skills','contact','cv','hire','tour'];
+
+  /* facts (kept in step with the sections of this page) */
+  const EXP=[
+    {w:['Jul – Sep 2026','İyul – Sentyabr 2026'],r:['Data Analyst Intern','Data Analitik (təcrübəçi)'],c:'BESTCOMP GROUP · “Digital Bridge”, AZCON Holding',d:['T-SQL, Qlik Sense and QlikView dashboards, data validation, statistics','T-SQL, Qlik Sense və QlikView dashboard-ları, data validasiyası, statistika']},
+    {w:['Mar – Jul 2026','Mart – İyul 2026'],r:['Python Instructor & Mentor','Python təlimçisi və mentor'],c:'Data Science Academy',d:['Python and OOP courses, project mentoring, code reviews','Python və OOP kursları, layihə mentorluğu, kod rəyləri']},
+    {w:['Mar – Jul 2026','Mart – İyul 2026'],r:['Data Analyst Intern','Data Analitik (təcrübəçi)'],c:'QSS Analytics',d:['data cleaning in Python, EDA, Tableau reports','Python ilə data təmizləmə, EDA, Tableau hesabatları']},
+    {w:['Aug – Nov 2025','Avqust – Noyabr 2025'],r:['Frontend Developer','Frontend Developer'],c:'SinapsMed',d:['React.js and Next.js modules, SSR, API routes, performance and SEO','React.js və Next.js modulları, SSR, API route-lar, performans və SEO']},
+    {w:['Feb – Jul 2025','Fevral – İyul 2025'],r:['Frontend Developer','Frontend Developer'],c:'MS MMC',d:['TypeScript, Shadcn UI, Tailwind CSS, real-time features with SignalR, Agile','TypeScript, Shadcn UI, Tailwind CSS, SignalR ilə real-time funksiyalar, Agile']}];
+  const EDU=[
+    {w:['2025 – present','2025 – indi'],r:['Master’s in Data Analytics','Data Analitika üzrə magistratura'],c:['Azerbaijan State University of Economics (UNEC)','Azərbaycan Dövlət İqtisad Universiteti (UNEC)']},
+    {w:['2021 – 2025','2021 – 2025'],r:['Bachelor’s in Information Technology','İnformasiya Texnologiyaları üzrə bakalavr'],c:['Azerbaijan State Oil and Industry University (ASOIU)','Azərbaycan Dövlət Neft və Sənaye Universiteti (ASOIU)']}];
+  const CERT=[['“Digital Bridge” Summer Internship, Data Analytics','AZCON Holding'],['AI Fundamentals','Google'],['Foundations: Data, Data, Everywhere','Google'],['Machine Learning with Python','IBM'],['Advanced Data Analysis and Collaboration in Qlik Sense','Coursera'],['Software Testing (256 hours)','Algorithmics Global'],['Introduction to SQL','Simplilearn'],['Python – Introduction to Pandas and DataFrames','Skillsoft'],['Full Stack Web Development','MilliSoft'],['IELTS Academic, band 6.0 (B2)','Barattson']];
+  const SKG={
+    en:[['Data & analytics','SQL (T-SQL, MySQL), Python, pandas, EDA, statistics, scikit-learn, XGBoost'],['BI & visualization','Qlik Sense, QlikView, Tableau, Power BI, Excel'],['Frontend','React.js, Next.js, TypeScript, JavaScript, Tailwind CSS, Shadcn UI, SignalR'],['Backend & real-time','Node.js, Express, FastAPI, Socket.IO, WebRTC, SQLite, REST API'],['Testing & process','functional testing, Selenium, pytest, Postman, Jira, BPMN, business logic analysis, documentation'],['Soft skills','analytical thinking, problem-solving, systems thinking, communication, stress tolerance, willingness to learn']],
+    az:[['Data və analitika','SQL (T-SQL, MySQL), Python, pandas, EDA, statistika, scikit-learn, XGBoost'],['BI və vizuallaşdırma','Qlik Sense, QlikView, Tableau, Power BI, Excel'],['Frontend','React.js, Next.js, TypeScript, JavaScript, Tailwind CSS, Shadcn UI, SignalR'],['Backend və real-time','Node.js, Express, FastAPI, Socket.IO, WebRTC, SQLite, REST API'],['Testləşdirmə və proses','funksional testləşdirmə, Selenium, pytest, Postman, Jira, BPMN, biznes məntiqinin analizi, sənədləşmə'],['Şəxsi keyfiyyətlər','analitik düşüncə, problem həll etmə, sistemli düşüncə, ünsiyyət, stresə davamlılıq, öyrənməyə həvəs']]};
+  /* project id -> [description key in T, stack] */
+  const PX={kadrradar:['krD','Python · FastAPI · scikit-learn · XGBoost · SHAP · pandas · SQLAlchemy · React · Recharts · Tailwind CSS'],chat:['chD','React · Vite · Node.js · Express · Socket.IO · WebRTC · SQLite · Web Push · JWT'],barbershop:['bbD','React · TypeScript · Tailwind CSS · Framer Motion · Node.js · Express · SQLite · Stripe · Nodemailer'],emi:['emD','Python · Streamlit'],magcool:['mgD',['Python · data analysis · visualization','Python · data analizi · vizuallaşdırma']],weather:['wtD','Next.js 14 · TypeScript · React Query · Tailwind CSS'],final:['fpD','C# · HTML/CSS · JavaScript'],sikayetvar:['svD','Next.js · TypeScript']};
+  /* technologies that are not on the page: [word, display name, closest stack] */
+  const UNK=[['java','Java','be'],['php','PHP','be'],['ruby','Ruby','be'],['golang','Go','be'],['django','Django','be'],['flask','Flask','be'],['laravel','Laravel','be'],['spring','Spring','be'],['angular','Angular','fe'],['vue','Vue','fe'],['vue.js','Vue','fe'],['svelte','Svelte','fe'],['jquery','jQuery','fe'],['postgresql','PostgreSQL','db'],['postgres','PostgreSQL','db'],['mongodb','MongoDB','db'],['mongo','MongoDB','db'],['oracle','Oracle','db'],['redis','Redis','db'],['looker','Looker','bi'],['sas','SAS','bi'],['spss','SPSS','bi'],['docker','Docker','ops'],['kubernetes','Kubernetes','ops'],['aws','AWS','ops'],['azure','Azure','ops'],['gcp','Google Cloud','ops'],['kotlin','Kotlin','mob'],['swift','Swift','mob'],['flutter','Flutter','mob'],['dart','Dart','mob'],['react native','React Native','mob'],['unity','Unity','mob'],['figma','Figma','des'],['photoshop','Photoshop','des']];
+  const UH={be:['On the backend he works with Node.js/Express and Python FastAPI.','Backend tərəfdə Node.js/Express və Python FastAPI ilə işləyir.'],fe:['His frontend stack is React, Next.js and TypeScript.','Frontend-də React, Next.js və TypeScript istifadə edir.'],db:['He works with SQL (T-SQL, MySQL) and SQLite.','SQL (T-SQL, MySQL) və SQLite ilə işləyir.'],bi:['His BI tools are Qlik Sense, QlikView, Tableau, Power BI and Excel.','BI alətləri: Qlik Sense, QlikView, Tableau, Power BI və Excel.'],ops:['His web apps are deployed on Vercel and Streamlit Cloud.','Veb tətbiqləri Vercel və Streamlit Cloud-da yerləşdirilib.'],mob:['His focus is data analytics and web development.','Onun əsas sahəsi data analitikası və veb proqramlaşdırmadır.'],des:['His focus is data analytics and web development.','Onun əsas sahəsi data analitikası və veb proqramlaşdırmadır.']};
+
+  /* actions under an answer: {t,f} runs code, {t,u} opens a new tab, {t,m} follows a mailto:/tel: link */
+  const SN={experience:['Experience','Təcrübə'],projects:['Projects','Layihələr'],skills:['Skills','Bacarıqlar'],education:['Education','Təhsil'],contact:['Contact','Əlaqə']};
+  function nav(id){if(innerWidth<=560)close(false);goTo(id);}
+  const go=(l,id)=>({t:l==='az'?SN[id][1]+' bölməsinə keç':'Go to '+SN[id][0],f:()=>nav(id)});
+  const X={
+    url:(t,u)=>({t:t+' ↗',u}),
+    mail:l=>({t:t2(l,'Write an email','Email yaz'),m:'mailto:'+MAIL}),
+    copyMail:l=>({t:t2(l,'Copy email','Emaili kopyala'),f:()=>copyText(MAIL)}),
+    copyPhone:l=>({t:t2(l,'Copy phone','Nömrəni kopyala'),f:()=>copyText(PHONE)}),
+    cv:l=>cvOK?{t:t2(l,'Download CV (PDF)','CV-ni yüklə (PDF)'),f:getCV}:null,
+    cvMake:l=>({t:t2(l,'One-page CV','Bir səhifəlik CV'),f:()=>{close(false);CVP.open(l==='az'?'az':'en');}})
+  };
+  const bakuTime=()=>{const d=new Date(Date.now()+4*36e5);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0');};
+
+  /* answers: (lang, cleaned question) -> {h: html, a: actions, s: chips, after: fn} */
+  const R={
+    greet:l=>({h:P(t2(l,'Hi! 👋 What would you like to know about Ali?','Salam! 👋 Əli haqqında nə bilmək istəyirsiniz?')),s:START}),
+    thanks:l=>({h:P(t2(l,'You’re welcome! Anything else?','Dəyməz! Başqa sualınız var?')),s:['proj','contact','cv']}),
+    bye:l=>({h:P(t2(l,'Thanks for stopping by! Email is the fastest way to reach Ali.','Baş çəkdiyiniz üçün sağ olun! Əli ilə ən tez email vasitəsilə əlaqə saxlamaq olar.')),a:[X.mail(l)],s:START}),
+    who:l=>({h:t2(l,P('I’m Ali’s portfolio assistant, not Ali himself.')+P('I answer instantly from what’s on this site. For questions outside it I ask a free AI model, so those answers can be less precise.'),P('Mən Əlinin portfolio köməkçisiyəm, Əlinin özü deyiləm.')+P('Bu saytdakı məlumatlar əsasında dərhal cavab verirəm. Saytda olmayan suallar üçün pulsuz AI modelindən istifadə edirəm, ona görə o cavablar bir qədər az dəqiq ola bilər.')),s:['help','about','contact']}),
+    help:l=>({h:P(t2(l,'I can tell you about Ali’s experience, projects, skills, education and certificates, share his contacts and CV, start the 60-second tour of the site, check the weather in Baku, or show you the hidden extras.','Əlinin təcrübəsi, layihələri, bacarıqları, təhsili və sertifikatları haqqında danışa, əlaqə məlumatlarını və CV-sini göstərə, saytın 60 saniyəlik turunu başlada, Bakıda havanı yoxlaya və ya saytın gizli funksiyalarını göstərə bilərəm.')),s:START.concat(['fun'])}),
+    about:l=>({h:t2(l,
+      P('<b>Ali Aliyev</b> is a Data Analyst and Frontend Developer based in Baku, Azerbaijan.')+P('He has a Bachelor’s in IT from ASOIU (2025) and is doing a Master’s in Data Analytics at UNEC. He analyses data with SQL and Python, builds dashboards in Qlik Sense, Tableau and Power BI, and ships web apps with React and Next.js.')+P('He is open to Data Analyst, BI and Frontend roles.'),
+      P('<b>Əli Əliyev</b> Bakıda yaşayan Data Analitik və Frontend Developerdir.')+P('ASOIU-da İnformasiya Texnologiyaları üzrə bakalavr təhsili alıb (2025), hazırda UNEC-də Data Analitika üzrə magistraturada oxuyur. SQL və Python ilə data analiz edir, Qlik Sense, Tableau və Power BI-da dashboard-lar qurur, React və Next.js ilə veb tətbiqlər hazırlayır.')+P('Data Analitik, BI və Frontend vəzifələrinə açıqdır.')),
+      s:['exp','proj','skills','contact']}),
+    exp:l=>{const i=l==='az'?1:0;return {h:P(t2(l,'Five roles in data analytics, teaching and frontend engineering:','Data analitikası, tədris və frontend sahəsində 5 vəzifə:'))+li(EXP.map(e=>'<b>'+esc(e.r[i])+'</b> · '+esc(e.c)+'<br><span class="aib-mu">'+esc(e.w[i])+' — '+esc(e.d[i])+'</span>')),a:[go(l,'experience')],s:['skills','proj','edu','why']};},
+    hire:l=>({h:t2(l,
+      P('<b>Yes.</b> Ali is open to <b>Data Analyst, BI and Frontend</b> roles. Email is the fastest way to reach him: <a href="mailto:'+MAIL+'">'+MAIL+'</a>.')+M('Salary, remote work and relocation aren’t covered on the site, so it’s best to ask him directly.'),
+      P('<b>Bəli.</b> Əli <b>Data Analitik, BI və Frontend</b> vəzifələrinə açıqdır. Onunla ən tez email vasitəsilə əlaqə saxlamaq olar: <a href="mailto:'+MAIL+'">'+MAIL+'</a>.')+M('Maaş, uzaqdan iş və köçmə barədə saytda məlumat yoxdur, bunu birbaşa ondan soruşmaq daha yaxşıdır.')),
+      a:[X.mail(l),X.copyMail(l),X.cv(l)||X.cvMake(l)],s:['why','cv','contact']}),
+    why:l=>({h:t2(l,
+      P('A few reasons, based on his portfolio:')+li(['<b>Data and web in one person</b>: he can analyse the data, build the dashboard and ship the web app.','<b>Hands-on experience</b>: five roles in data analytics, teaching and frontend engineering.','<b>He can explain things</b>: he taught Python and mentored students’ projects.','<b>Real projects</b>: an ML SaaS (KadrRadar), a real-time messenger with calls, a booking system with card payments.','<b>Soft skills</b>: analytical and systems thinking, communication, stress tolerance, willingness to learn.']),
+      P('Portfoliosuna əsasən bir neçə səbəb:')+li(['<b>Data və veb bir adamda</b>: datanı analiz edə, dashboard qura və veb tətbiqi hazırlaya bilir.','<b>Real təcrübə</b>: data analitikası, tədris və frontend sahəsində 5 vəzifə.','<b>İzah etməyi bacarır</b>: Python dərsləri keçib, tələbə layihələrinə mentorluq edib.','<b>Real layihələr</b>: ML SaaS (KadrRadar), zəngli real-time messenjer, kartla ödənişli rezervasiya sistemi.','<b>Şəxsi keyfiyyətlər</b>: analitik və sistemli düşüncə, ünsiyyət, stresə davamlılıq, öyrənməyə həvəs.'])),
+      a:[X.mail(l)],s:['exp','proj','cv']}),
+    proj:l=>({h:P(t2(l,'His projects, with live demos where available:','Layihələri, olanlarda canlı demo ilə:'))+li(PROJ.map(p=>'<b>'+esc(p.n)+'</b> — '+esc(p[l]||p.en)+'<br><span class="aib-mu">'+(p.demo?A(p.demo,'demo')+' · ':'')+A(p.code,t2(l,'code','kod'))+'</span>')),a:[go(l,'projects')],s:['p_kadrradar','p_chat','p_magcool','p_barbershop','p_qa']}),
+    p_qa:l=>({h:t2(l,
+      P('<b>QA & test automation</b>')+P('Repositories from his Software Testing program (256 hours, Algorithmics Global): UI automation with Selenium, cross-browser checks, API and interface testing, and pytest suites with HTML reports.')+M('His skills also list functional testing, Postman, Jira and BPMN.'),
+      P('<b>QA və test avtomatlaşdırması</b>')+P('Software Testing proqramından (256 saat, Algorithmics Global) repolar: Selenium ilə UI avtomatlaşdırması, cross-browser yoxlamalar, API və interfeys testləri, HTML hesabatlı pytest dəstləri.')+M('Bacarıqları arasında funksional testləşdirmə, Postman, Jira və BPMN də var.')),
+      a:[X.url('GitHub',GHU)],s:['proj','skills']}),
+    skills:l=>({h:P(t2(l,'His toolkit, grouped by purpose:','Alətləri, təyinatına görə:'))+li(SKG[l==='az'?'az':'en'].map(g=>'<b>'+esc(g[0])+'</b>: '+esc(g[1]))),a:[go(l,'skills')],s:['s_python','s_bi','s_ml','s_web','s_backend']}),
+    s_python:l=>({h:t2(l,
+      P('<b>Yes, Python is one of his main tools</b> (pandas, EDA, scikit-learn, XGBoost).')+li(['Taught Python and OOP at Data Science Academy (2026)','Cleaned and analysed datasets with Python at QSS Analytics','Built KadrRadar, MagCool Pro and the EMI Shielding Designer in Python']),
+      P('<b>Bəli, Python onun əsas alətlərindəndir</b> (pandas, EDA, scikit-learn, XGBoost).')+li(['Data Science Academy-də Python və OOP dərsləri keçib (2026)','QSS Analytics-də Python ilə datasetləri təmizləyib və analiz edib','KadrRadar, MagCool Pro və EMI Shielding Designer layihələrini Python-da qurub'])),
+      s:['p_kadrradar','s_sql','s_ml']}),
+    s_sql:l=>({h:t2(l,
+      P('<b>Yes, SQL (T-SQL, MySQL).</b> At BESTCOMP GROUP he wrote T-SQL queries to extract and analyse data, with validation and quality checks.')+M('He also has an Introduction to SQL certificate (Simplilearn) and uses SQLite in his web apps.'),
+      P('<b>Bəli, SQL (T-SQL, MySQL).</b> BESTCOMP GROUP-da datanın çıxarılması və analizi üçün T-SQL sorğuları yazıb, data validasiyası və keyfiyyət yoxlamaları aparıb.')+M('Simplilearn-dən Introduction to SQL sertifikatı var, veb tətbiqlərində isə SQLite istifadə edir.')),
+      s:['s_bi','s_python','exp']}),
+    s_bi:l=>({h:t2(l,
+      P('<b>Yes, BI dashboards are a core part of his work.</b>')+li(['<b>Qlik Sense and QlikView</b>: interactive dashboards and reports at BESTCOMP GROUP, plus a Coursera certificate in advanced Qlik Sense analysis','<b>Tableau</b>: visualizations for analytical reporting at QSS Analytics','<b>Power BI</b> and <b>Excel</b> are also in his BI toolkit']),
+      P('<b>Bəli, BI dashboard-ları onun işinin əsas hissəsidir.</b>')+li(['<b>Qlik Sense və QlikView</b>: BESTCOMP GROUP-da interaktiv dashboard və hesabatlar, üstəlik Coursera-dan Qlik Sense üzrə qabaqcıl analiz sertifikatı','<b>Tableau</b>: QSS Analytics-də analitik hesabatlar üçün vizuallaşdırmalar','<b>Power BI</b> və <b>Excel</b> də onun BI alətlərindəndir'])),
+      s:['s_sql','p_magcool','exp']}),
+    s_web:l=>({h:t2(l,
+      P('<b>Yes, he has worked as a Frontend Developer at two companies.</b>')+li(['<b>SinapsMed</b> (2025): React.js and Next.js modules, SSR, API routes, performance and SEO','<b>MS MMC</b> (2025): TypeScript, Shadcn UI, Hero UI, Tailwind CSS and real-time features with SignalR','Projects: Chat App, BarberShop App, Weather App, SikayetVar']),
+      P('<b>Bəli, iki şirkətdə Frontend Developer kimi işləyib.</b>')+li(['<b>SinapsMed</b> (2025): React.js və Next.js modulları, SSR, API route-lar, performans və SEO','<b>MS MMC</b> (2025): TypeScript, Shadcn UI, Hero UI, Tailwind CSS və SignalR ilə real-time funksiyalar','Layihələr: Chat App, BarberShop App, Weather App, SikayetVar'])),
+      s:['p_chat','p_barbershop','s_backend']}),
+    s_backend:l=>({h:t2(l,
+      P('<b>Yes, on the backend too:</b>')+li(['<b>Node.js and Express</b>: the backends of Chat App and BarberShop App (SQLite, JWT, Stripe payments)','<b>FastAPI</b>: KadrRadar’s API, with a machine learning model behind it','<b>Real-time</b>: Socket.IO and WebRTC calls in Chat App, SignalR at MS MMC']),
+      P('<b>Bəli, backend tərəfdə də:</b>')+li(['<b>Node.js və Express</b>: Chat App və BarberShop App-in backend-i (SQLite, JWT, Stripe ödənişləri)','<b>FastAPI</b>: arxasında maşın öyrənməsi modeli olan KadrRadar API-si','<b>Real-time</b>: Chat App-də Socket.IO və WebRTC zəngləri, MS MMC-də SignalR'])),
+      s:['p_chat','p_kadrradar','s_web']}),
+    s_ml:l=>({h:t2(l,
+      P('<b>Yes, machine learning with scikit-learn, XGBoost and SHAP.</b>')+P('His main ML project is <b>KadrRadar</b>: it predicts which employees are likely to leave, trains a separate model on each company’s own data and explains every prediction with SHAP.')+M('Certificates: Machine Learning with Python (IBM), AI Fundamentals (Google).'),
+      P('<b>Bəli, scikit-learn, XGBoost və SHAP ilə maşın öyrənməsi.</b>')+P('Əsas ML layihəsi <b>KadrRadar</b>-dır: hansı işçilərin şirkətdən ayrıla biləcəyini proqnozlaşdırır, hər şirkətin öz datası üzərində ayrıca model öyrədir və hər proqnozu SHAP ilə izah edir.')+M('Sertifikatlar: Machine Learning with Python (IBM), AI Fundamentals (Google).')),
+      a:[X.url(t2(l,'KadrRadar code','KadrRadar kodu'),GHU+'/KadrRadar')],s:['p_kadrradar','s_python','certs']}),
+    s_stats:l=>({h:P(t2(l,'Statistics is part of his everyday toolkit: at BESTCOMP GROUP he used statistical analysis to find trends and business insights, and his Master’s in Data Analytics at UNEC covers statistical methods.','Statistika onun gündəlik alətlərindəndir: BESTCOMP GROUP-da trendləri və biznes nəticələrini tapmaq üçün statistik analiz aparıb, UNEC-dəki Data Analitika magistraturası da statistik metodları əhatə edir.')),s:['s_python','s_bi','edu']}),
+    edu:l=>{const i=l==='az'?1:0;return {h:li(EDU.map(e=>'<b>'+esc(e.r[i])+'</b><br>'+esc(e.c[i])+' <span class="aib-mu">· '+esc(e.w[i])+'</span>'))+M(t2(l,'Plus 10 courses and certificates (Google, IBM, Coursera and more).','Üstəgəl 10 kurs və sertifikat (Google, IBM, Coursera və s.).')),a:[go(l,'education')],s:['certs','langs','exp']};},
+    certs:l=>({h:P(t2(l,'Courses and certificates:','Kurslar və sertifikatlar:'))+li(CERT.map(c=>esc(l==='az'?c[0].replace('256 hours','256 saat'):c[0])+' <span class="aib-mu">· '+esc(c[1])+'</span>')),a:[go(l,'education')],s:['edu','langs','s_ml']}),
+    langs:(l,t)=>({h:li(t2(l,['<b>Azerbaijani</b>: native','<b>Turkish</b>: fluent','<b>English</b>: upper intermediate (IELTS Academic 6.0, B2)'],['<b>Azərbaycan dili</b>: ana dili','<b>Türk dili</b>: sərbəst','<b>İngilis dili</b>: upper-intermediate (IELTS Academic 6.0, B2)']))+(/ (rus|russian|рус)/.test(t||'')?M(t2(l,'Russian isn’t listed on his portfolio.','Rus dili portfoliosunda qeyd olunmayıb.')):''),s:['edu','certs','contact']}),
+    contact:l=>({h:li(['<span class="aib-mu">Email</span> <a href="mailto:'+MAIL+'">'+MAIL+'</a>','<span class="aib-mu">'+t2(l,'Phone','Telefon')+'</span> <a href="tel:'+PHONE+'">'+PH+'</a>','<span class="aib-mu">LinkedIn</span> '+A(LI,'Əli Əliyev'),'<span class="aib-mu">GitHub</span> '+A(GHU,'ali-aliyevv')])+M(t2(l,'Email is the fastest way to reach him.','Onunla ən tez email vasitəsilə əlaqə saxlamaq olar.')),a:[X.copyMail(l),X.mail(l),X.copyPhone(l)],s:['cv','hire','why']}),
+    github:async l=>{
+      const d=await ghData();
+      if(!d||!d.length)return {h:P(t2(l,'All of Ali’s code is on GitHub: ','Əlinin bütün kodu GitHub-dadır: ')+A(GHU,'github.com/ali-aliyevv')),s:['proj','skills']};
+      let rtf=null;try{rtf=new Intl.RelativeTimeFormat(l,{numeric:'auto'});}catch(e){}
+      return {h:P(t2(l,'He has '+d.length+' public repos. Most recently updated:','GitHub-da '+d.length+' açıq reposu var. Son yenilənənlər:'))+li(d.slice(0,5).map(r=>A(r.u,r.n)+(r.l?' <span class="aib-mu">· '+esc(r.l)+'</span>':'')+(rtf?' <span class="aib-mu">· '+esc(ago(r.p,rtf))+'</span>':''))),a:[X.url('GitHub',GHU)],s:['proj','skills']};
+    },
+    cv:l=>({h:P(cvOK?t2(l,'Download the PDF, or open a one-page CV generated live from this site (EN or AZ, ready to print).','PDF-i yükləyə və ya bu saytdan canlı yaradılan bir səhifəlik CV-ni aça bilərsiniz (EN və ya AZ, çapa hazır).'):t2(l,'Open a one-page CV generated live from this site (EN or AZ). You can print it or save it as a PDF.','Bu saytdan canlı yaradılan bir səhifəlik CV-ni aça bilərsiniz (EN və ya AZ). Onu çap etmək və ya PDF kimi saxlamaq olar.')),a:[X.cv(l),X.cvMake(l)],s:['contact','hire']}),
+    where:l=>({h:P(t2(l,'Ali is based in <b>Baku, Azerbaijan</b> (GMT+4). It’s '+bakuTime()+' there right now.','Əli <b>Bakıda</b> yaşayır (GMT+4). Bakıda indi saat '+bakuTime()+'.')),s:['hire','weather','contact']}),
+    time:l=>({h:P(t2(l,'It’s '+bakuTime()+' in Baku right now (GMT+4).','Bakıda indi saat '+bakuTime()+' (GMT+4).')),s:['weather','contact']}),
+    weather:async l=>{
+      const d=await WX.get();
+      if(!d)return {h:P(t2(l,'I can’t reach the live weather service from here. It works on the live site.','Buradan canlı hava xidmətinə qoşulmaq olmur. Canlı saytda işləyir.')),s:['time','where']};
+      const keep=L;L=l==='az'?'az':'en';let line='';try{line=WX.line();}finally{L=keep;}
+      return {h:P(esc(line))+M(t2(l,'Live data from Open-Meteo. The particles on this page drift with this wind.','Canlı data: Open-Meteo. Bu səhifədəki hissəciklər bu küləklə sürüklənir.')),s:['tour','where']};
+    },
+    tour:l=>({h:P(t2(l,'Starting the 60-second tour of the site…','Saytın 60 saniyəlik turu başlayır…')),s:START,after:()=>setTimeout(()=>{close(false);TOUR.start();},RM?0:900)}),
+    fun:l=>({h:t2(l,
+      P('A few hidden extras on this site:')+li(['Press <kbd>`</kbd> for a terminal. Try <code>sudo hire-ali</code>.','<kbd>'+esc(KK)+'</kbd> opens the command palette.','Zen mode lets you play with the background particles.','A classic cheat code is hidden somewhere too. 🎮']),
+      P('Saytdakı bir neçə gizli funksiya:')+li(['<kbd>`</kbd> düyməsi terminalı açır. <code>sudo hire-ali</code> yazıb yoxlayın.','<kbd>'+esc(KK)+'</kbd> əmrlər panelini açır.','Zen rejimində fondakı hissəciklərlə oynamaq olar.','Saytda klassik bir “cheat code” da gizlədilib. 🎮'])),
+      a:[{t:t2(l,'Open the terminal','Terminalı aç'),f:()=>{close(false);TERM.open();}},{t:t2(l,'Zen mode','Zen rejimi'),f:()=>{close(false);ZEN.enter();}}],s:['tour','proj']}),
+    personal:l=>({h:P(t2(l,'That isn’t on Ali’s portfolio, and I only know what’s on this site. You can ask him directly:','Bu məlumat Əlinin portfoliosunda yoxdur, mən isə yalnız saytdakı məlumatları bilirəm. Birbaşa ondan soruşa bilərsiniz:')),a:[X.mail(l)],s:['about','contact']}),
+    lang:(l,t)=>{const to=/ (ingilis|english|англ)/.test(t)?'en':/ (azerb|азерб)/.test(t)?'az':(L==='en'?'az':'en');setLang(to);return {h:P(t2(to,'Done, the site is now in English.','Oldu, sayt indi Azərbaycan dilindədir.')),s:START};}
+  };
+  function project(id,l){
+    const p=PROJ.find(x=>x.id===id),x=PX[id];if(!p||!x)return R.proj(l);
+    const st=Array.isArray(x[1])?x[1][l==='az'?1:0]:x[1],a=[];
+    if(id==='magcool')a.push({t:t2(l,'Open the interactive case study','İnteraktiv layihə hekayəsini aç'),f:()=>nav('story')});
+    if(p.demo)a.push(X.url(t2(l,'Live demo','Canlı demo'),p.demo));
+    a.push(X.url(t2(l,'Code','Kod'),p.code));
+    return {h:P('<b>'+esc(p.n)+'</b>')+P(esc(tl(l,x[0])||p[l]||p.en))+M(t2(l,'Stack: ','Texnologiyalar: ')+esc(st)),a,s:PROJ.filter(q=>q.id!==id&&CH['p_'+q.id]).slice(0,3).map(q=>'p_'+q.id).concat(['proj'])};
+  }
+  for(const id in PX)R['p_'+id]=l=>project(id,l);
+  const unknownTech=(l,u)=>({h:P(t2(l,'<b>'+esc(u[1])+'</b> isn’t listed on Ali’s portfolio. ','<b>'+esc(u[1])+'</b> Əlinin portfoliosunda qeyd olunmayıb. ')+UH[u[2]][l==='az'?1:0])+M(t2(l,'If it matters for a role, it’s best to ask him directly.','Vəzifə üçün vacibdirsə, birbaşa ondan soruşmaq daha yaxşıdır.')),a:[X.mail(l)],s:['skills','contact']});
+  const unknown=l=>({h:P(t2(l,'I’m not sure about that one: it isn’t in my notes about Ali. Try a topic below, or ask him directly.','Bunu dəqiq bilmirəm: bu məlumat Əli haqqında qeydlərimdə yoxdur. Aşağıdakı mövzulardan birini seçin və ya birbaşa ondan soruşun.')),a:[X.mail(l)],s:START});
+
+  /* intents. Keyword prefixes: ! strong (4), ~ weak (1), otherwise 2; = whole word only, else word start.
+     On a tie the earlier intent wins, so specific ones come first. */
+  const K=[
+    ['lang',['!switch to english','!switch to azerbaijani','!change language','!change the language','!dili dəyiş','!ingiliscə yaz','!ingilis dilində yaz','!azərbaycanca yaz','!azərbaycan dilində yaz','!english please','!answer in english','!azərbaycanca danış','!ingiliscə danış']],
+    ['who',['!who are you','!what are you','!sən kimsən','!are you ai','!are you a bot','!are you real','!are you a real','!real person','!are you human','!are you a human','!are you a person','!are you a robot','!are you ali','!insansan','!real insan','!sən əlisən','!robotsan','!botsan','!=bot','!кто ты','~chatgpt','~=gpt','~robot']],
+    ['p_kadrradar',['!kadrradar','!kadr radar','!attrition','!işçi ayrıl','~=hr','~employee','~işçi']],
+    ['p_chat',['!chat app','!chat-app','!messenger','!messenjer','~=chat','~=çat','~video call']],
+    ['p_barbershop',['!barber','!bərbər','!berber','~booking','~rezervasiya','~stripe']],
+    ['p_emi',['!=emi','!nanokompozit','!nanocomposite','!shielding','~streamlit','~elektromaqnit','~electromagnetic']],
+    ['p_magcool',['!magcool','!mag cool','!maqnit','!magnetic','!refrigerat','!soyuducu','!soyutma','!case study','!hekayə','~=story']],
+    ['p_weather',['!weather app','!hava tətbiq','!openweather','~react query']],
+    ['p_final',['!final project','!final layihə','!c#','!csharp','~asp.net','~.net']],
+    ['p_sikayetvar',['!şikayətvar','!sikayetvar','!şikayət','!complaint']],
+    ['p_qa',['!=qa','!test automation','!selenium','!pytest','!software testing','~testing','~=test','~=tests','~testlər','~testləş','~postman','~cross-browser']],
+    ['s_ml',['!machine learning','!maşın öyrənmə','!=ml','!scikit','!sklearn','!xgboost','!süni intellekt','!artificial intelligence','!data science','!машинн','~shap','~=ai','~=model','~models','~proqnoz','~predict']],
+    ['s_python',['!python','!pandas','!питон','~numpy','~=eda','~exploratory','~data cleaning','~datanın təmizlən']],
+    ['s_sql',['!sql','!t-sql','!tsql','!mysql','~database','~verilənlər bazası','~=query','~queries','~sorğu']],
+    ['s_bi',['!=bi','!power bi','!powerbi','!tableau','!qlik','!dashboard','!дашборд','~visualiz','~vizual','~=report','~reports','~reporting','~hesabat','~excel']],
+    ['s_web',['!react','!next.js','!nextjs','!=next','!typescript','!javascript','!=ts','!=js','!tailwind','!frontend','!front-end','!front end','!фронтенд','~shadcn','~=html','~=css','~=ui','~=ux']],
+    ['s_backend',['!node','!express','!fastapi','!fast api','!backend','!back-end','!back end','!бэкенд','~=api','~rest','~sqlite','~socket','~webrtc','~signalr','~real-time','~realtime']],
+    ['s_stats',['!statistic','!statistik','!статист']],
+    ['cv',['!=cv','!cv-','!resume','!résumé','!rezume','!резюме','~curriculum','~=pdf']],
+    ['why',['!why hire','!why should','!why ali','!niyə əli','!niyə onu','!niyə məhz','!почему','~strength','~güclü tərəf','~üstünlük','~advantage','~best at','~what makes','~soft skill','~character','~xarakter','~qualities','~keyfiyyət']],
+    ['hire',['!open to work','!işə açıq','!available','!availability','!hire','!hiring','!işə götür','!işə qəbul','!vakansiya','!вакан','!нанять','~vakans','~job offer','~iş təklif','~freelance','~remote','~uzaqdan','~relocat','~köç','~salary','~maaş','~зарплат','~work with','~work together','~birlikdə işlə','~əməkdaşlıq','~cooperat','~interview','~müsahibə','~looking for','~iş axtar']],
+    ['contact',['contact','əlaqə','email','e-mail','=mail','poçt','phone','telefon','nömrə','linkedin','whatsapp','контакт','почт','телефон','связ','номер','~gmail','~number','~=call','~zəng','~reach','~get in touch']],
+    ['github',['!github','~=repo','~repos','~repositor','~source code','~=kod','~kodu','~=code','~код','~open source']],
+    ['certs',['certific','sertifikat','сертификат','~course','~kurs','~training','~təlim','~google','~ibm','~coursera','~курс']],
+    ['langs',['languages','ingilis','turkish','türk dili','russian','ielts','язык','говорит','англ','!neçə dil','~language','~dil bilir','~hansı dil','~english','~türkcə','~rus dil','~rusca','~speak','~danışır','~=dil','~dilləri','~dili']],
+    ['edu',['education','təhsil','universit','master','magistr','bachelor','bakalavr','oxuyur','oxuyub','unec','asoiu','образован','университет','graduat','məzun','диплом','!harada oxuyub','!where did he study','!where does he study','~degree','~dərəcə','~study','~studies','~studied','~student','~tələbə','~iqtisad','~neft','~учеб','~учит','~school','~məktəb','~=gpa','~diplom']],
+    ['exp',['experience','təcrübə','career','karyera','intern','işləyib','işləyir','опыт','работа','bestcomp','=qss','sinapsmed','ms mmc','data science academy','instructor','mentor','müəllim','təlimçi','!harada işləyib','!where did he work','!where has he worked','!where does he work','~=work','~worked','~works','~=job','~jobs','~iş yeri','~company','~companies','~şirkət','~employ','~teach','~dərs']],
+    ['proj',['project','layihə','проект','~portfolio','~portfel','~built','~build','~made','~created','~hazırlayıb','~qurub','~=app','~=apps','~tətbiq','~demo','~демо','~nümunə','~what has he','~what did he']],
+    ['skills',['skill','bacarıq','stack','texnologiya','навык','технолог','!programming language','!proqramlaşdırma dil','~tech','~tools','~alət','~what can he do','~nə bacarır','~expertise','~competenc','~bilir','~know','~knows','~умеет','~знает']],
+    ['tour',['!=tour','!=tur','!=turu','!take the tour','!guide me','!bələdçi','!show me around','!gəzdir','!экскурс','!60 second','!60 saniy']],
+    ['weather',['weather','hava','погода','~temperatur','~külək','~xəzri','~gilavar','~=wind','~yağış','~=rain']],
+    ['time',['!what time','!saat neçə','!local time','!который час','~=time','~vaxt','~время','~timezone','~saat qurşağı','~=gmt']],
+    ['where',['!where is he from','!where does he live','!where is he based','!harada yaşayır','!harda yaşayır','!haralıdır','!где живет','!откуда','~where','~harada','~harda','~location','~məkan','~yaşayır','~based','~=city','~şəhər','~=baku','~=bakı','~bakıda','~country','~ölkə','~где']],
+    ['fun',['terminal','=zen','easter','konami','=warp','=sudo','command palette','secret','sirr','gizli','~=fun','~əyləncə','~=game','~=oyun','~=ctrl','~shortcut','~qısayol']],
+    ['personal',['!how old','!=age','!=yaş','!=yaşı','!neçə yaş','!сколько лет','~married','~evli','~hobb','~birthday','~doğum','~religion','~=din','~height','~=boy','~girlfriend','~sevgili','~ailə','~family','~nationality']],
+    ['help',['!help','!kömək','!what can you','!nə edə bilərsən','!nə bilirsən','!nə soruşa','!помо','!что ты умеешь','~options','~menu']],
+    ['thanks',['thank','=thx','təşəkkür','sağ ol','sağol','çox sağ','спасибо','благодар']],
+    ['bye',['=bye','goodbye','görüşənədək','hələlik','=пока','see you']],
+    ['greet',['=hi','=hey','=hello','salam','=yo','hola','привет','здравств','merhaba','good morning','good evening','sabahınız','axşamınız','necəsən','how are you','как дела']],
+    ['about',['!who is','!who s','!kimdir','!кто такой','!о нем','~about','~haqqında','~tell me','~introduce','~tanıt','~summary','~=bio','~profile','~=role','~what does he do','~nə iş görür']]
+  ].map(([id,ks])=>({id,k:ks.map(s=>{let w=2,ex=false;if(s[0]==='!'){w=4;s=s.slice(1);}else if(s[0]==='~'){w=1;s=s.slice(1);}if(s[0]==='='){ex=true;s=s.slice(1);}return [norm(s),w,ex];})}));
+  const clean=s=>' '+norm(s).replace(/[^a-z0-9а-я#+.\-\s]/g,' ').replace(/\.(?=\s|$)/g,' ').replace(/\s+/g,' ').trim()+' ';
+  function match(t){
+    let best=null,bs=0;
+    for(const it of K){let s=0;for(const [kw,w,ex] of it.k)if(t.indexOf(' '+kw+(ex?' ':''))>=0)s+=w;if(s>bs){bs=s;best=it.id;}}
+    if(bs<4){const u=UNK.find(x=>t.indexOf(' '+x[0]+' ')>=0);if(u)return {id:'tech',u};}
+    if(!best&&/^ (ali|eli|али)( (aliyev|eliyev|алиев))? $/.test(t))return {id:'about'};
+    return best?{id:best,weak:bs<2}:null;
+  }
+  const AZW=/ (salam|nedir|necedir|kimdir|haqqinda|layihe|tecrube|bacariq|tehsil|elaqe|harada|harda|varmi|bilir|nece|niye|hansi|onun|isleyib|oxuyub|sertifikat|nomre|yukle|gosterin|istifade|edib|olub|ucun)/;
+  const ENW=/ (what|who|how|does|do|is|are|the|his|he|can|tell|show|where|which|about|please|thanks|hello|hi|hey|projects?|skills?|experience|education|contact)(?= )/;
+  const detect=(raw,t)=>/[əğıİ]|[şçöü]/i.test(raw)||AZW.test(t)?'az':ENW.test(t)||/[а-яё]/i.test(raw)?'en':(L==='az'?'az':'en');
+
+  /* free AI fallback (Pollinations, no key; about one reply per 45 s per visitor) */
+  let KB='';
+  function kb(){
+    if(KB)return KB;
+    KB=['Ali Aliyev (Əli Əliyev): Data Analyst and Frontend Developer in Baku, Azerbaijan (GMT+4). Open to Data Analyst, BI and Frontend roles. Email is the fastest way to reach him.',
+      'Experience: '+EXP.map(e=>e.w[0]+', '+e.r[0]+' at '+e.c+' ('+e.d[0]+')').join('; ')+'.',
+      'Education: '+EDU.map(e=>e.r[0]+', '+e.c[0]+', '+e.w[0]).join('; ')+'.',
+      'Certificates: '+CERT.map(c=>c[0]+' ('+c[1]+')').join('; ')+'.',
+      'Languages: Azerbaijani (native), Turkish (fluent), English (upper intermediate, IELTS 6.0, B2).',
+      'Skills: '+SKG.en.map(g=>g[0]+': '+g[1]).join('; ')+'.',
+      'Projects: '+PROJ.map(p=>{const x=PX[p.id];return p.n+': '+(x?tl('en',x[0]):p.en)+(x?' Stack: '+(Array.isArray(x[1])?x[1][0]:x[1])+'.':'')+(p.demo?' Demo: '+p.demo+'.':'')+' Code: '+p.code;}).join(' | ')+' | QA and test automation: Selenium, cross-browser, API and interface tests, pytest with HTML reports (Software Testing program).',
+      'Contact: email '+MAIL+', phone '+PH+', LinkedIn '+LI+', GitHub '+GHU+'.',
+      'This website has a 60-second guided tour, an interactive MagCool Pro case study, a terminal (` key), a command palette ('+KK+'), zen mode, live Baku weather and a one-page CV generator (EN/AZ).'].join('\n');
+    return KB;
+  }
+  async function aiAnswer(){
+    if(!window.fetch||Date.now()<aiAt)return null;
+    aiAt=Date.now()+AI_GAP;
+    const ctl=window.AbortController?new AbortController():null,tm=setTimeout(()=>{if(ctl)ctl.abort();},15e3);
+    try{
+      const sys='You are the assistant on Ali Aliyev’s portfolio website, talking to visitors such as recruiters. Use only the facts below. If the answer is not in them, say you don’t know and suggest emailing Ali. Never invent details such as age, salary or opinions. Answer in the language of the visitor’s last message (Azerbaijani, English, Russian or Turkish), in 1 to 4 short sentences of plain text without markdown. Talk about Ali in the third person.\n\nFACTS:\n'+kb();
+      const r=await fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:AI_MODEL,messages:[{role:'system',content:sys}].concat(hist.slice(-6))}),signal:ctl?ctl.signal:undefined});
+      if(!r.ok)return null;
+      const j=await r.json(),c=j&&j.choices&&j.choices[0]&&j.choices[0].message;
+      let s=String(c&&c.content||'').replace(/\*\*|__|`/g,'').replace(/^#+\s*/gm,'').split(/\n+/).filter(x=>x.trim()&&!/pollinations|🌸/i.test(x)).join('\n').trim();
+      if(!s)return null;
+      if(s.length>900)s=s.slice(0,900).replace(/\s+\S*$/,'')+'…';
+      return s;
+    }catch(e){return null;}finally{clearTimeout(tm);}
+  }
+  const aiR=s=>({h:'<span class="aib-tag" title="AI">AI</span>'+P(esc(s).replace(/\n/g,'<br>')),a:[X.mail(L)],s:['contact','proj','skills']});
+
+  /* conversation UI */
+  function mk(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  function addMe(s){const d=mk('div','aib-m me');d.textContent=s;log.append(d);log.scrollTop=log.scrollHeight;return d;}
+  function dots(){const d=mk('div','aib-m bot','<span class="aib-dots"><i></i><i></i><i></i></span>');d.setAttribute('aria-hidden','true');log.append(d);log.scrollTop=log.scrollHeight;return d;}
+  function say(r,anchor){
+    const d=mk('div','aib-m bot',r.h),acts=(r.a||[]).filter(Boolean);
+    if(acts.length){
+      const row=mk('div','aib-acts');
+      for(const x of acts){let b;if(x.u||x.m){b=mk('a');b.href=x.u||x.m;if(x.u){b.target='_blank';b.rel='noopener';}}else{b=mk('button');b.type='button';b.addEventListener('click',()=>x.f());}b.textContent=x.t;row.append(b);}
+      d.append(row);
+    }
+    log.append(d);chips(r.s||START);
+    const a=anchor||d;log.scrollTop=Math.max(0,a.offsetTop-10);
+  }
+  function chips(ids){
+    curChips=ids||START;sug.textContent='';const i=L==='az'?1:0;
+    for(const id of curChips){const c=CH[id];if(!c)continue;const b=mk('button');b.type='button';b.textContent=c[i];b.addEventListener('click',()=>ask(c[i],id));sug.append(b);}
+    sug.scrollLeft=0;
+  }
+  function greet(){log.textContent='';say({h:ui('hi'),s:START});}
+  async function ask(raw,id){
+    raw=String(raw||'').replace(/\s+/g,' ').trim().slice(0,400);
+    if(!raw||busy)return;
+    busy=true;if(sendB)sendB.disabled=true;
+    const me=addMe(raw);hist.push({role:'user',content:raw});
+    const t=clean(raw),l=id?L:detect(raw,t),m=id?{id}:match(t),typ=dots(),t0=Date.now();
+    let r=null;
+    try{
+      if(m&&m.id==='tech')r=unknownTech(l,m.u);
+      else if(m&&!m.weak&&R[m.id])r=await R[m.id](l,t);
+      else{const s=await aiAnswer();r=s?aiR(s):(m&&R[m.id]?await R[m.id](l,t):unknown(l));}
+    }catch(e){r=unknown(l);}
+    const dt=Date.now()-t0;if(dt<420)await wait(420-dt);
+    typ.remove();say(r,me);
+    hist.push({role:'assistant',content:plain(r.h).slice(0,500)});
+    if(hist.length>12)hist.splice(0,hist.length-12);
+    busy=false;if(sendB)sendB.disabled=false;
+    if(r.after)r.after();
+  }
+  function openP(){
+    if(isOpen)return;isOpen=true;hideTease();
+    pan.classList.add('on');pan.setAttribute('aria-hidden','false');fab.setAttribute('aria-expanded','true');
+    if(!started){started=true;greet();}
+    SND.open();
+    setTimeout(()=>{if(!isOpen)return;if(FINE)inp.focus();else pan.focus();},80);
+  }
+  function close(ret){
+    if(!isOpen)return;isOpen=false;
+    pan.classList.remove('on');pan.setAttribute('aria-hidden','true');fab.setAttribute('aria-expanded','false');
+    SND.close();if(ret!==false)fab.focus();
+  }
+  function hideTease(){if(!tease)return;tease.classList.remove('on');tease.setAttribute('aria-hidden','true');}
+  fab.addEventListener('click',()=>{if(isOpen)close();else openP();});
+  $('#aix').addEventListener('click',()=>close());
+  $('#air').addEventListener('click',()=>{if(busy)return;hist.length=0;aiAt=0;greet();inp.focus();});
+  form.addEventListener('submit',e=>{e.preventDefault();const v=inp.value;if(!v.trim()||busy)return;inp.value='';ask(v);});
+  /* keys typed in the panel stay in the panel (no terminal, tour or cheat-code shortcuts); Escape closes it */
+  pan.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return;}if(!(e.ctrlKey||e.metaKey))e.stopPropagation();});
+  if(tease){
+    tease.addEventListener('click',openP);
+    let seen=false;try{seen=!!sessionStorage.getItem('aa-bot');}catch(e){}
+    if(!seen)setTimeout(()=>{
+      if(isOpen||started||TOUR.on||ZEN.on||document.hidden)return;
+      tease.textContent=ui('tease');tease.classList.add('on');tease.setAttribute('aria-hidden','false');
+      try{sessionStorage.setItem('aa-bot','1');}catch(e){}
+      setTimeout(hideTease,9000);
+    },9000);
+  }
+  function lang(){
+    $('#aibL').textContent=ui('fab');fab.setAttribute('aria-label',ui('fab'));
+    $('#aiwT').textContent=ui('title');$('#aiwS').textContent=ui('sub');
+    inp.placeholder=ui('ph');inp.setAttribute('aria-label',ui('q'));
+    if(sendB)sendB.setAttribute('aria-label',ui('send'));
+    $('#aix').setAttribute('aria-label',ui('close'));$('#air').setAttribute('aria-label',ui('reset'));
+    $('#ain').textContent=ui('note');
+    if(tease&&tease.classList.contains('on'))tease.textContent=ui('tease');
+    if(started&&!hist.length)greet();else chips(curChips||START);
+  }
+  return {lang,open:openP,close,ask};
+})();
+
 /* ---------- language hook for the new parts ---------- */
 const AK=$$('[data-ka]');
 for(const el of AK){const k=el.dataset.ka;if(!(k in T.en))T.en[k]=el.getAttribute('aria-label');}
@@ -2509,6 +2923,7 @@ function afterLang(){
   if(STORY)STORY.lang();
   TOUR.lang();
   WX.render();
+  BOT.lang();
 }
 try{console.log('%cAli Aliyev','font:700 22px Unbounded,system-ui,sans-serif;color:#8fd3ff');console.log('%cHi, curious developer. Press ` for the terminal or '+KK+' for commands. Psst: sudo hire-ali','font:13px ui-monospace,monospace;color:#9aa4ba');}catch(e){}
 
