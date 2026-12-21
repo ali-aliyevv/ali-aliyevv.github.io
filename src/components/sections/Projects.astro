@@ -5,6 +5,7 @@ import Text from '../Text.astro';
 import ProjectCard from '../projects/ProjectCard.astro';
 import KadrRadar from '../projects/visuals/KadrRadar.astro';
 import ChatApp from '../projects/visuals/ChatApp.astro';
+import WatchParty from '../projects/visuals/WatchParty.astro';
 import BarberShop from '../projects/visuals/BarberShop.astro';
 import EmiShielding from '../projects/visuals/EmiShielding.astro';
 import MagCool from '../projects/visuals/MagCool.astro';
@@ -14,7 +15,7 @@ import Pytest from '../projects/visuals/Pytest.astro';
 import { project } from '../../data/projects';
 import { GITHUB } from '../../data/profile';
 
-const kadrradar = project('kadrradar'), chat = project('chat'), barber = project('barbershop'), emi = project('emi');
+const kadrradar = project('kadrradar'), chat = project('chat'), watchparty = project('watchparty'), barber = project('barbershop'), emi = project('emi');
 const magcool = project('magcool'), weather = project('weather'), final = project('final'), sikayetvar = project('sikayetvar');
 const qaRepos = ['Seleniumtask', 'Cross-testing', 'ApiTesting', 'Interface-Testing', 'Reddit-Pytest', 'Pytest_App_Testing', 'Html-Report'];
 ---
@@ -32,7 +33,11 @@ const qaRepos = ['Seleniumtask', 'Cross-testing', 'ApiTesting', 'Interface-Testi
         chips={['React', 'Vite', 'Node.js', 'Express', 'Socket.IO', 'WebRTC', 'SQLite', 'Web Push', 'JWT']}
         demo={chat.demo} code={chat.code}><ChatApp /></ProjectCard>
 
-      <ProjectCard size="h" live kicker={{ k: 'bbK' }} title={barber.n} desc="bbD" points="bbL"
+      <ProjectCard size="ht" vis="wpv" live kicker={{ k: 'wpK' }} title={watchparty.n} desc="wpD" points="wpL"
+        chips={['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'Socket.IO', 'WebRTC', 'Zod', { k: 'sExt' }, 'PWA']}
+        demo={watchparty.demo} code={watchparty.code}><WatchParty /></ProjectCard>
+
+      <ProjectCard size="h" delay=".1s" live kicker={{ k: 'bbK' }} title={barber.n} desc="bbD" points="bbL"
         chips={['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express', 'SQLite', 'Stripe', 'Nodemailer']}
         demo={barber.demo} code={barber.code}><BarberShop /></ProjectCard>
 

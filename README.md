@@ -4,7 +4,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![three.js](https://img.shields.io/badge/three.js-r187-000000?logo=threedotjs&logoColor=white)
-![Tests](https://img.shields.io/badge/tests-28%20passing-6E9F18?logo=vitest&logoColor=white)
+![Tests](https://img.shields.io/badge/tests-30%20passing-6E9F18?logo=vitest&logoColor=white)
 
 Personal portfolio of Ali Aliyev, Data Analyst and Frontend Developer: https://ali-aliyevv.github.io
 

@@ -15,6 +15,7 @@ export interface Project {
 export const projects: readonly Project[] = [
   { id: 'kadrradar', n: 'KadrRadar', code: `${GITHUB}/KadrRadar`, en: 'HR attrition prediction, explained with SHAP', az: 'işçi ayrılması proqnozu, SHAP izahları ilə' },
   { id: 'chat', n: 'Chat App', demo: 'https://chat-app-nine-peach-92.vercel.app', code: `${GITHUB}/Chat-App`, en: 'real-time messenger with QR room invites and calls', az: 'QR dəvətli otaqlar və zənglərlə real-time messenjer' },
+  { id: 'watchparty', n: 'WatchParty', demo: 'https://watch-party-rqe6.onrender.com', code: `${GITHUB}/Watch-Party`, en: 'watch-together app: films in sync, voice chat and a Netflix extension', az: 'birlikdə izləmə tətbiqi: sinxron film, səsli söhbət və Netflix genişlənməsi' },
   { id: 'barbershop', n: 'BarberShop App', demo: 'https://barber-shop-app-sable.vercel.app', code: `${GITHUB}/BarberShop-App`, en: 'bookings, barber profiles and an admin revenue page', az: 'rezervasiya, bərbər profilləri və admin gəlir səhifəsi' },
   { id: 'emi', n: 'Nanokompozit EMI Shielding Designer', demo: 'https://ali-aliyevv--nanokompozit-emi-shielding-designer-app-zqn6vn.streamlit.app/', code: `${GITHUB}/Nanokompozit-EMI-Shielding-Designer`, en: 'models how nanocomposites shield EM radiation', az: 'nanokompozitlərin EM şüalanmadan qorumasını modelləşdirir' },
   { id: 'magcool', n: 'MagCool Pro', code: `${GITHUB}/MagCool-Pro`, en: 'decision support for magnetic refrigeration materials', az: 'maqnit soyutma materialları üçün qərar dəstəyi' },

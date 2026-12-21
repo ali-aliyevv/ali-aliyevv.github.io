@@ -7,8 +7,8 @@ import type { PageKey, Txt } from '../../i18n/types';
 type Chip = Txt | { readonly href: string; readonly label: string };
 
 interface Props {
-  /** f: feature (4×2), t: tall (2×2), h: half (3×1); default 2×1 */
-  size?: 'f' | 't' | 'h';
+  /** f: feature (4×2), t: tall (2×2), h: half (3×1), ht: half and tall (3×2); default 2×1 */
+  size?: 'f' | 't' | 'h' | 'ht';
   /** reveal delay, e.g. ".1s" */
   delay?: string;
   /** extra class on the illustration box */
@@ -30,7 +30,7 @@ interface Props {
 const { size, delay, vis, live = false, kicker, title, desc, points, chips, demo, code, caseStudy = false } = Astro.props;
 const isLink = (c: Chip): c is { readonly href: string; readonly label: string } => typeof c === 'object' && 'href' in c;
 ---
-<article class:list={['card p', size, 'tilt rv']} style={delay ? `--d:${delay}` : undefined}>
+<article class:list={['card p', size === 'ht' ? ['h', 't'] : size, 'tilt rv']} style={delay ? `--d:${delay}` : undefined}>
   <div class:list={['vis', vis]}>
     {live && <span class="badge"><i></i><Text k="live" /></span>}
     <slot />

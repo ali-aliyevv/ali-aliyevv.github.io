@@ -175,7 +175,7 @@ const C: Record<string, Command> = {
     for (const r of d.slice(0, 8)) p(`  ${A(r.u, r.n)}${r.l ? ` <span class="o-w">${esc(r.l)}</span>` : ''} <span class="o-m">· ${esc(ago(r.p, rtf))}</span>`);
   },
   neofetch() {
-    const logo = '▄▀▀▄  ▄▀▀▄\n█▄▄█  █▄▄█\n█  █  █  █', rEl = $('#repoN'), rn = rEl ? rEl.dataset.count : '24';
+    const logo = '▄▀▀▄  ▄▀▀▄\n█▄▄█  █▄▄█\n█  █  █  █', rEl = $('#repoN'), rn = rEl ? rEl.dataset.count : '25';
     const rows: [string, string][] = [
       [tx('nfRole'), tk('role')],
       [tx('nfLoc'), tx('nfLocV')],
@@ -183,7 +183,7 @@ const C: Record<string, Command> = {
       ['BI', 'Qlik Sense · Tableau · Power BI'],
       ['Web', 'React · Next.js · TypeScript'],
       ['ML', 'scikit-learn · XGBoost · SHAP'],
-      [tx('nfRepos'), `${rn} ${tx('nfPub')} · 4 ${tx('nfLive')}`],
+      [tx('nfRepos'), `${rn} ${tx('nfPub')} · ${projects.filter((x) => x.demo).length} ${tx('nfLive')}`],
       [tx('nfLang'), tx('nfLangV')],
       [tx('nfStat'), tx('nfStatV')],
     ];

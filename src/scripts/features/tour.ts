@@ -30,7 +30,7 @@ const STEPS: readonly Step[] = [
   { k: 'tr2', d: 6000, sel: '.stats', blk: 'center', hl: true },
   { k: 'tr3', d: 8000, sel: '#experience' },
   { k: 'tr4', d: 7000, sel: '#projects .p.f', blk: 'center', hl: true },
-  { k: 'tr5', d: 7000, sel: '#projects .p.t', blk: 'center', hl: true },
+  { k: 'tr5', d: 7000, sel: '#projects .p.t:has(.chv)', blk: 'center', hl: true },
   { k: 'tr6', d: 8000, sel: '#sm', blk: 'center', fx: true },
   { k: 'tr7', d: 6000, sel: '#skills' },
   { k: 'tr8', d: 6000, sel: '#education' },
@@ -50,7 +50,7 @@ function caption(s: Step): string {
   let t = tx(s.k);
   if (s.k === 'tr2') {
     const r = $('#repoN');
-    t = fill(t, { n: r ? r.dataset.count || r.textContent || '' : '24' });
+    t = fill(t, { n: r ? r.dataset.count || r.textContent || '' : '25' });
   }
   return t;
 }

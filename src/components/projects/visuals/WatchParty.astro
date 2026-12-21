@@ -1,0 +1,77 @@
+---
+// A dark cinema hall: the film plays in sync for everyone, the room's playheads drift and snap
+// back together, friends sit in a row under the screen and reactions rise from their seats.
+// The screen's light spills into the hall and turns cool when the film turns to night.
+import { enHtml } from '../../../i18n';
+
+/** Reaction icons, drawn in a 24×24 box. */
+const icons = {
+  ht: '<path d="M12 20.3s-7.6-4.5-9.5-9.3A5.1 5.1 0 0 1 12 6.4a5.1 5.1 0 0 1 9.5 4.6c-1.9 4.8-9.5 9.3-9.5 9.3z"/>',
+  lf: '<circle cx="12" cy="12" r="9.5"/><path d="M7.4 13a4.6 4.6 0 0 0 9.2 0z" fill="#2a1606"/><path d="M8 9.8q1.2-1.5 2.4 0M13.6 9.8q1.2-1.5 2.4 0" fill="none" stroke="#2a1606" stroke-width="1.6" stroke-linecap="round"/>',
+  fl: '<path d="M12 2.5c.6 3.6 5.5 5.6 5.5 11a5.5 5.5 0 0 1-11 0c0-2.6 1.4-4.3 2.8-5.4.1 1.8.9 2.9 2.1 3.4-.6-3.3-.2-6.1.6-9z"/>',
+  st: '<path d="M12 2.5c1 5.6 2.9 7.5 8.5 8.5-5.6 1-7.5 2.9-8.5 8.5-1-5.6-2.9-7.5-8.5-8.5 5.6-1 7.5-2.9 8.5-8.5z"/>',
+} as const;
+
+/** The row under the screen: each person's colour, the reaction that rises from the seat, when, and its sideways drift. */
+const seats: readonly { c: string; rx: keyof typeof icons; d: string; x: string; spk?: boolean }[] = [
+  { c: '#8fd3ff', rx: 'ht', d: '0s', x: '-10px' },
+  { c: '#ffb067', rx: 'lf', d: '1.6s', x: '8px', spk: true },
+  { c: '#ff7a3d', rx: 'fl', d: '3.2s', x: '-6px' },
+  { c: '#4d7dff', rx: 'st', d: '.8s', x: '12px' },
+  { c: '#eef2ff', rx: 'ht', d: '2.4s', x: '-8px' },
+];
+
+/** Where each playhead drifts before the sync engine pulls it back. */
+const heads = [
+  ['#8fd3ff', '-5px'],
+  ['#ffb067', '4px'],
+  ['#ff7a3d', '7px'],
+  ['#4d7dff', '-3px'],
+  ['#eef2ff', '2px'],
+] as const;
+---
+<div class="wpw" aria-hidden="true">
+  <div class="wpa"><i></i><i></i></div>
+  <p class="wpt"><i></i><span data-k="wpW" set:html={enHtml('wpW')}></span></p>
+  <div class="wpc">
+    <div class="wps">
+      <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="wpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141a3c"/><stop offset=".55" stop-color="#6a3a5c"/><stop offset=".85" stop-color="#ff9a5c"/><stop offset="1" stop-color="#ffc58a"/></linearGradient>
+          <linearGradient id="wpNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04060f"/><stop offset="1" stop-color="#16285a"/></linearGradient>
+          <radialGradient id="wpGlow"><stop offset="0" stop-color="#ffd9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffb067" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="320" height="180" fill="url(#wpSky)"/>
+        <g class="wpsun"><circle cx="196" cy="108" r="48" fill="url(#wpGlow)"/><circle cx="196" cy="108" r="18" fill="#ffe4c2"/></g>
+        <g class="wpnt">
+          <rect width="320" height="180" fill="url(#wpNight)"/>
+          <circle cx="86" cy="42" r="10" fill="#dfe8ff"/>
+          <g fill="#dfe8ff"><circle cx="34" cy="26" r="1"/><circle cx="140" cy="18" r="1.2"/><circle cx="232" cy="34" r=".9"/><circle cx="280" cy="16" r="1.1"/><circle cx="182" cy="58" r=".8"/><circle cx="58" cy="72" r=".8"/><circle cx="300" cy="64" r=".9"/></g>
+        </g>
+        <path class="wph1" fill="#262d57" d="M0 118C40 104 80 104 120 114S200 128 240 116S280 132 320 118S400 104 440 114S520 128 560 116S600 132 640 118V180H0Z"/>
+        <path class="wph2" fill="#151a38" d="M0 140C50 120 100 118 160 134S270 160 320 140S420 118 480 134S590 160 640 140V180H0Z"/>
+        <path class="wph3" fill="#0a0d1e" d="M0 160C30 148 70 146 110 156S180 170 220 160S290 172 320 160S390 146 430 156S500 170 540 160S610 172 640 160V180H0Z"/>
+      </svg>
+      <div class="wpf"><span><i></i><span data-k="wpF" set:html={enHtml('wpF')}></span></span></div>
+    </div>
+    <div class="wpl">
+      <svg class="wpd" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M0 12V10L6 9.5L12 8L16 4L18 1.5L21 5L26 9L32 9.5L38 8.5L43 6L47 1L50 3.5L55 8L62 9L68 8L74 7L79 3L81 .5L84 4L90 9L95 9.5L100 10V12Z"/></svg>
+      <div class="wpb">
+        <i class="wpbf"></i>
+        <i class="wpm" style="left:18%"></i><i class="wpm" style="left:47%"></i><i class="wpm" style="left:81%"></i>
+        <span class="wpbh">{heads.map(([c, a]) => <i style={`--c:${c};--a:${a}`}></i>)}</span>
+      </div>
+      <p class="wplt"><span><i></i><span data-k="wpS" set:html={enHtml('wpS')}></span></span><span>1:48:20</span></p>
+    </div>
+  </div>
+  <div class="wpr">
+    {seats.map((s) => (
+      <span class:list={['wpq', { spk: s.spk }]} style={`--c:${s.c}`}>
+        <b></b><u></u>
+        <svg class:list={['wpx', s.rx]} viewBox="0 0 24 24" style={`--d:${s.d};--x:${s.x}`} set:html={icons[s.rx]}></svg>
+      </span>
+    ))}
+    <span class="wpq e"><u>+</u></span>
+  </div>
+  <div class="wpr2"><i></i><i></i><i></i><i></i><i></i></div>
+</div>

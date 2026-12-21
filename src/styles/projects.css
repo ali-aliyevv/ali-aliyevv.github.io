@@ -26,6 +26,8 @@
 .vl{position:absolute;z-index:2;color:var(--dim);font:500 13px var(--fm);white-space:nowrap}
 @media(max-width:1020px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.p,.p.h,.p.t{grid-column:span 1;grid-row:auto}.p.f{grid-column:span 2;grid-row:auto}}
 @media(max-width:640px){.bento{grid-template-columns:minmax(0,1fr)}.p,.p.f,.p.h,.p.t{grid-column:auto}}
+/* two columns: the first card spans the row, so a last card in an even place would stand alone; it fills the row */
+@media(min-width:641px) and (max-width:1020px){.bento>.p:nth-child(even):last-child{grid-column:span 2}}
 
 /* KadrRadar */
 .kv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;align-content:center;padding:26px 30px}
@@ -80,6 +82,61 @@
 .qr a{display:block;border-radius:12px}
 .qr svg{width:124px;height:124px;border-radius:12px;box-shadow:0 0 0 1px rgba(255,255,255,.2),0 0 40px -6px rgba(143,211,255,.6);transition:transform .4s var(--ease)}
 .qr a:hover svg{transform:scale(1.3)}
+
+/* WatchParty: a cinema hall lit by the screen */
+.wpv{background:#05060c}
+.wpw{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px 22px 0;overflow:hidden}
+.wpw>:not(.wpa){position:relative;z-index:1}
+.wpa,.wpa i{position:absolute;inset:0;pointer-events:none}
+.wpa i:first-child{background:radial-gradient(80% 60% at 50% 30%,rgba(255,150,80,.2),transparent 70%);animation:wpDay 16s ease-in-out infinite}
+.wpa i:last-child{background:radial-gradient(80% 60% at 50% 30%,rgba(80,130,255,.22),transparent 70%);opacity:0;animation:wpNt 16s ease-in-out infinite}
+@keyframes wpDay{0%,20%,92%,100%{opacity:1}45%,70%{opacity:.25}}
+@keyframes wpNt{0%,20%,92%,100%{opacity:0}45%,70%{opacity:1}}
+.wpt{display:flex;align-items:center;gap:8px;color:var(--mute);font:500 13px var(--fm)}
+.wpt i{width:7px;height:7px;border-radius:50%;background:var(--ember2);box-shadow:0 0 10px var(--ember2)}
+.wpc{display:grid;gap:12px;width:min(100%,520px);margin:0 auto}
+.wps{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:10px;box-shadow:0 0 0 1px rgba(255,214,170,.25),0 18px 60px -18px rgba(255,150,80,.55),0 0 90px -30px rgba(255,176,103,.6)}
+.wps svg{position:absolute;inset:0;width:100%;height:100%}
+.wpsun{animation:wpSun 16s ease-in-out infinite}
+@keyframes wpSun{0%,12%,100%{transform:none}48%,72%{transform:translateY(46px)}}
+.wpnt{opacity:0;animation:wpNt 16s ease-in-out infinite}
+.wph1{animation:wpHill 60s linear infinite}
+.wph2{animation:wpHill 34s linear infinite}
+.wph3{animation:wpHill 18s linear infinite}
+@keyframes wpHill{to{transform:translateX(-320px)}}
+.wpf{position:absolute;left:0;right:0;top:9%;padding:0 12px;animation:wpFly 12s linear infinite}
+.wpf>span{display:inline-flex;align-items:center;gap:7px;padding:3px 11px;border-radius:999px;background:rgba(5,6,11,.6);color:var(--ink);font:500 13px var(--fm);white-space:nowrap}
+.wpf i{width:8px;height:8px;border-radius:50%;background:var(--ember2)}
+@keyframes wpFly{0%{transform:translateX(100%)}55%,100%{transform:translateX(-100%)}}
+.wpl{display:grid;gap:6px}
+.wpd{display:block;width:100%;height:14px;fill:rgba(143,211,255,.2)}
+.wpb{position:relative;height:4px;border-radius:2px;background:rgba(143,211,255,.12)}
+.wpbf{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--ember),var(--ember2));transform-origin:left;transform:scaleX(.44);animation:wpPr 20s linear infinite}
+@keyframes wpPr{from{transform:scaleX(.2)}to{transform:scaleX(.68)}}
+.wpm{position:absolute;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:2px;background:var(--ember2);box-shadow:0 0 0 2px #06070d;transform:rotate(45deg)}
+.wpbh{position:absolute;inset:0;transform:translateX(44%);animation:wpPh 20s linear infinite}
+@keyframes wpPh{from{transform:translateX(20%)}to{transform:translateX(68%)}}
+.wpbh i{position:absolute;left:-1px;top:-5px;width:2px;height:14px;border-radius:1px;background:var(--c);box-shadow:0 0 6px var(--c);animation:wpJit 5s var(--ease) infinite}
+@keyframes wpJit{0%,10%,80%,100%{transform:none}72%{transform:translateX(var(--a))}}
+.wplt{display:flex;justify-content:space-between;gap:12px;color:var(--dim);font:500 13px var(--fm)}
+.wplt>span:first-child{display:inline-flex;align-items:center;gap:7px;color:var(--ice)}
+.wplt i{width:7px;height:7px;border-radius:50%;background:var(--ice);animation:wpOk 5s var(--ease) infinite}
+@keyframes wpOk{0%,76%{box-shadow:0 0 0 0 rgba(143,211,255,.55)}90%,100%{box-shadow:0 0 0 7px rgba(143,211,255,0)}}
+.wpr{display:flex;justify-content:center;align-items:flex-end;gap:12px;margin-top:auto;padding-top:30px}
+.wpq{position:relative;display:flex;flex:0 1 66px;flex-direction:column;align-items:center}
+.wpq b{position:relative;width:46%;aspect-ratio:1;margin-bottom:-18%;border-radius:50%;background:#0c1020;box-shadow:0 0 0 2px var(--c),0 -6px 18px -6px var(--c)}
+.wpq u{position:relative;width:100%;aspect-ratio:6/5;border-radius:14px 14px 5px 5px;background:linear-gradient(180deg,#1b2238,#0a0d18 85%);box-shadow:inset 0 1px 0 rgba(255,190,130,.45);text-decoration:none}
+.wpq.spk b::after{content:"";position:absolute;inset:-5px;border:2px solid var(--ice);border-radius:50%;opacity:0;animation:wpVoice 1.5s ease-out infinite}
+@keyframes wpVoice{from{opacity:.9;transform:scale(.85)}to{opacity:0;transform:scale(1.4)}}
+.wpq.e u{display:grid;place-items:center;border:1.5px dashed rgba(143,211,255,.3);background:none;box-shadow:none;color:rgba(143,211,255,.55);font:400 20px var(--fb)}
+.wpx{position:absolute;left:50%;bottom:100%;z-index:2;width:22px;height:22px;opacity:.9;transform:translate(-50%,-8px);animation:wpRise 6.4s var(--ease) infinite backwards;animation-delay:var(--d)}
+.wpx.ht{fill:var(--ember)}
+.wpx.lf{fill:var(--ember2)}
+.wpx.fl{fill:#ff8f4d}
+.wpx.st{fill:var(--ice)}
+@keyframes wpRise{0%{opacity:0;transform:translate(-50%,14px) scale(.4)}6%{opacity:1;transform:translate(-50%,-6px) scale(1.15)}11%{opacity:1;transform:translate(-50%,-12px) scale(1)}34%{opacity:1}60%,100%{opacity:0;transform:translate(calc(-50% + var(--x)),-120px) scale(.85)}}
+.wpr2{display:flex;justify-content:center;gap:16px;height:26px;margin:2px -30px 0;overflow:hidden}
+.wpr2 i{flex:0 0 clamp(64px,13vw,104px);height:60px;border-radius:28px 28px 0 0;background:linear-gradient(180deg,#111628,#06070d 70%);box-shadow:inset 0 1px 0 rgba(255,190,130,.25)}
 
 /* Barber */
 .bbv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;padding:22px}

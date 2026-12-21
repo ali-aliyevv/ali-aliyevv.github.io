@@ -3,6 +3,7 @@
 import Text from './Text.astro';
 import type { PageKey } from '../i18n/types';
 import { CV_FILE, GITHUB, LINKEDIN } from '../data/profile';
+import { projects } from '../data/projects';
 
 const tags = [
   { cls: 't1', label: 'SQL' },
@@ -14,9 +15,9 @@ const tags = [
 /** `count` animates up from 0; the repo count is refreshed from the GitHub API on the live site. */
 const stats: { count: number; k: PageKey; id?: string }[] = [
   { count: 5, k: 'st1' },
-  { count: 24, k: 'st2', id: 'repoN' },
+  { count: 25, k: 'st2', id: 'repoN' },
   { count: 10, k: 'st3' },
-  { count: 4, k: 'st4' },
+  { count: projects.filter((p) => p.demo).length, k: 'st4' },
 ];
 ---
 <header class="hero" id="top">

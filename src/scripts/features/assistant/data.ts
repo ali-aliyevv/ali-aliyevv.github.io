@@ -62,6 +62,7 @@ export const CHIPS: Record<string, Pair> = {
   s_backend: ["Backend?","Backend?"],
   p_kadrradar: ["KadrRadar","KadrRadar"],
   p_chat: ["Chat App","Chat App"],
+  p_watchparty: ["WatchParty","WatchParty"],
   p_barbershop: ["BarberShop App","BarberShop App"],
   p_emi: ["EMI Designer","EMI Designer"],
   p_magcool: ["MagCool Pro","MagCool Pro"],
@@ -124,6 +125,7 @@ export const SKILL_GROUPS: Record<Lang, readonly Pair[]> = {
 export const PROJECT_FACTS: Record<string, readonly [descKey: string, stack: string | Pair]> = {
   kadrradar: ["krD","Python · FastAPI · scikit-learn · XGBoost · SHAP · pandas · SQLAlchemy · React · Recharts · Tailwind CSS"],
   chat: ["chD","React · Vite · Node.js · Express · Socket.IO · WebRTC · SQLite · Web Push · JWT"],
+  watchparty: ["wpD",["React 19 · TypeScript · Vite · Tailwind CSS · Node.js · Express 5 · Socket.IO · WebRTC · Zod · Chrome extension (Manifest V3) · PWA","React 19 · TypeScript · Vite · Tailwind CSS · Node.js · Express 5 · Socket.IO · WebRTC · Zod · Chrome genişlənməsi (Manifest V3) · PWA"]],
   barbershop: ["bbD","React · TypeScript · Tailwind CSS · Framer Motion · Node.js · Express · SQLite · Stripe · Nodemailer"],
   emi: ["emD","Python · Streamlit"],
   magcool: ["mgD",["Python · data analysis · visualization","Python · data analizi · vizuallaşdırma"]],
@@ -177,7 +179,7 @@ export const STACK_HINT: Record<StackKind, Pair> = {
   fe: ["His frontend stack is React, Next.js and TypeScript.","Frontend-də React, Next.js və TypeScript istifadə edir."],
   db: ["He works with SQL (T-SQL, MySQL) and SQLite.","SQL (T-SQL, MySQL) və SQLite ilə işləyir."],
   bi: ["His BI tools are Qlik Sense, QlikView, Tableau, Power BI and Excel.","BI alətləri: Qlik Sense, QlikView, Tableau, Power BI və Excel."],
-  ops: ["His web apps are deployed on Vercel and Streamlit Cloud.","Veb tətbiqləri Vercel və Streamlit Cloud-da yerləşdirilib."],
+  ops: ["His web apps are deployed on Vercel, Render and Streamlit Cloud.","Veb tətbiqləri Vercel, Render və Streamlit Cloud-da yerləşdirilib."],
   mob: ["His focus is data analytics and web development.","Onun əsas sahəsi data analitikası və veb proqramlaşdırmadır."],
   des: ["His focus is data analytics and web development.","Onun əsas sahəsi data analitikası və veb proqramlaşdırmadır."],
 };
@@ -191,6 +193,7 @@ export const INTENTS: readonly (readonly [id: string, keywords: readonly string[
   ["who",["!who are you","!what are you","!sən kimsən","!are you ai","!are you a bot","!are you real","!are you a real","!real person","!are you human","!are you a human","!are you a person","!are you a robot","!are you ali","!insansan","!real insan","!sən əlisən","!robotsan","!botsan","!=bot","!кто ты","~chatgpt","~=gpt","~robot"]],
   ["p_kadrradar",["!kadrradar","!kadr radar","!attrition","!işçi ayrıl","~=hr","~employee","~işçi"]],
   ["p_chat",["!chat app","!chat-app","!messenger","!messenjer","~=chat","~=çat","~video call"]],
+  ["p_watchparty",["!watchparty","!watch party","!watch-party","!watch together","!birlikdə izlə","!netflix","~sync","~sinxron","~=film","~films","~movie","~youtube","~extension","~genişlənmə"]],
   ["p_barbershop",["!barber","!bərbər","!berber","~booking","~rezervasiya","~stripe"]],
   ["p_emi",["!=emi","!nanokompozit","!nanocomposite","!shielding","~streamlit","~elektromaqnit","~electromagnetic"]],
   ["p_magcool",["!magcool","!mag cool","!maqnit","!magnetic","!refrigerat","!soyuducu","!soyutma","!case study","!hekayə","~=story"]],

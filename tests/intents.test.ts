@@ -20,6 +20,8 @@ describe('assistant intents', () => {
     ['Is he open to work?', 'hire'],
     ['tell me about magcool', 'p_magcool'],
     ['kadrradar', 'p_kadrradar'],
+    ['tell me about WatchParty', 'p_watchparty'],
+    ['can I watch Netflix with friends?', 'p_watchparty'],
     ['switch to english', 'lang'],
     ['are you a bot?', 'who'],
   ])('%s → %s', (q, id) => {
