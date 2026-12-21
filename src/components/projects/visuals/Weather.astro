@@ -1,0 +1,12 @@
+---
+// Sun, drifting cloud and a forecast line.
+import { enHtml } from '../../../i18n';
+---
+<svg viewBox="0 0 300 200" aria-hidden="true">
+  <g class="rays" stroke="#ffb067" stroke-width="3" stroke-linecap="round"><path d="M154 78h8M144 102l5.7 5.7M120 112v8M96 102l-5.7 5.7M86 78h-8M96 54l-5.7-5.7M120 44v-8M144 54l5.7-5.7"/></g>
+  <circle cx="120" cy="78" r="26" fill="#ffb067"/>
+  <path class="cloud" d="M150 116h72a22 22 0 0 0-6-43 30 30 0 0 0-56 8 18 18 0 0 0-10 35z" fill="#dfe8ff"/>
+  <polyline class="fcl" pathLength="1" points="30,176 75,164 120,170 165,152 210,160 255,144" fill="none" stroke="#8fd3ff" stroke-width="2.5" stroke-linejoin="round"/>
+  <g fill="#8fd3ff"><circle cx="30" cy="176" r="3.5"/><circle cx="75" cy="164" r="3.5"/><circle cx="120" cy="170" r="3.5"/><circle cx="165" cy="152" r="3.5"/><circle cx="210" cy="160" r="3.5"/><circle cx="255" cy="144" r="3.5"/></g>
+</svg>
+<span class="vl" style="left:16px;bottom:12px" data-k="fc" set:html={enHtml('fc')}></span>

@@ -1,0 +1,37 @@
+---
+import SectionHead from './SectionHead.astro';
+import Text from '../Text.astro';
+import { degrees, certificates, spokenLanguages } from '../../data/resume';
+---
+<section class="sec" id="education">
+  <div class="wrap">
+    <SectionHead title="nEdu">
+      <Text as="p" class="rv" style="--d:.1s" k="eduP" />
+    </SectionHead>
+    <div class="edg">
+      {degrees.map((d) => (
+        <article class="card deg tilt rv" style={d.delay ? `--d:${d.delay}` : undefined}>
+          <div class="dh"><Text class="uni" v={d.uni} /><span class:list={['pill', { go: d.ongoing }]}><i></i><Text k={d.ongoing ? 'prog' : 'done'} /></span></div>
+          <Text as="div" class="when" v={d.when} />
+          <Text as="h3" k={d.degree} />
+          <Text as="div" class="co" k={d.school} />
+          <Text as="p" k={d.desc} />
+        </article>
+      ))}
+    </div>
+
+    <Text as="h3" class="subh rv" k="cH" />
+    <div class="certs">
+      {certificates.map((c) => (
+        <div class="cert rv" style={c.delay ? `--d:${c.delay}` : undefined}><svg class="seal" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17z"/><path d="m13.5 20.5 4.5 4.5 8.5-9"/></svg><div><Text as="b" v={c.title} /><span>{c.issuer}</span></div></div>
+      ))}
+    </div>
+
+    <Text as="h3" class="subh rv" k="lH" />
+    <div class="langs">
+      {spokenLanguages.map((l) => (
+        <div class="lg rv" style={l.delay ? `--d:${l.delay}` : undefined}><em>{l.code}</em><div><Text as="b" k={l.name} /><Text v={l.level} /></div></div>
+      ))}
+    </div>
+  </div>
+</section>

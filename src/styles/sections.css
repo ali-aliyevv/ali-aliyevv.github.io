@@ -1,0 +1,17 @@
+/* sections */
+.sec{position:relative;z-index:1;padding:clamp(84px,13vh,150px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:18px 48px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.sh h2,.big{padding-bottom:.08em;background:linear-gradient(180deg,#fff 30%,#9fb0da);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.03em}
+.sh h2{font-size:clamp(34px,5.4vw,66px)}
+.sh p{max-width:34em;color:var(--mute);font-size:17px}
+.note{display:block;margin-top:10px;color:var(--dim);font:500 13px var(--fm)}
+@media(max-width:820px){.sh{grid-template-columns:minmax(0,1fr)}}
+
+/* reveal on scroll */
+.rv-on .rv{opacity:0;translate:0 36px;transition:opacity 1s var(--ease) var(--d,0s),translate 1s var(--ease) var(--d,0s)}
+.rv-on .card.rv{transition:opacity 1s var(--ease) var(--d,0s),translate 1s var(--ease) var(--d,0s),transform .7s var(--ease),border-color .4s}
+.rv-on .card.rv.mv{transition:opacity 1s var(--ease) var(--d,0s),translate 1s var(--ease) var(--d,0s),transform .12s linear,border-color .4s}
+.rv-on .mail.rv{transition:opacity 1s var(--ease) var(--d,0s),translate 1s var(--ease) var(--d,0s),transform .4s var(--ease)}
+.rv-on .rv.in{opacity:1;translate:none}
+.zz,.zz *{animation-play-state:paused!important}

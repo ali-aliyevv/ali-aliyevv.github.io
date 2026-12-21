@@ -1,0 +1,10 @@
+/* tech marquee */
+.mqw{position:relative;z-index:1;overflow:hidden;padding:34px 0}
+.mq{display:none;padding:22px 0;overflow:hidden;border-block:1px solid var(--line);background:rgba(7,9,16,.8);transform:rotate(-2deg) scale(1.04) skewX(var(--sk,0deg))}
+.mq.ok{display:block}
+.mq .row{display:flex;align-items:center;width:max-content;animation:mq 46s linear infinite}
+.mq .row+.row{margin-top:12px;animation-direction:reverse;animation-duration:54s}
+.mq b{padding:0 22px;font:600 clamp(20px,2.8vw,34px)/1.25 var(--fd);white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(170,195,255,.45)}
+.mq b:nth-of-type(3n+1){color:var(--ink);-webkit-text-stroke:0}
+.mq i{flex:none;width:9px;height:9px;background:var(--ember);transform:rotate(45deg)}
+@keyframes mq{to{transform:translateX(-50%)}}

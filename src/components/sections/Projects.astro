@@ -1,0 +1,63 @@
+---
+// Projects bento. Each card has its own animated illustration.
+import SectionHead from './SectionHead.astro';
+import Text from '../Text.astro';
+import ProjectCard from '../projects/ProjectCard.astro';
+import KadrRadar from '../projects/visuals/KadrRadar.astro';
+import ChatApp from '../projects/visuals/ChatApp.astro';
+import BarberShop from '../projects/visuals/BarberShop.astro';
+import EmiShielding from '../projects/visuals/EmiShielding.astro';
+import MagCool from '../projects/visuals/MagCool.astro';
+import Weather from '../projects/visuals/Weather.astro';
+import CodeWindow from '../projects/visuals/CodeWindow.astro';
+import Pytest from '../projects/visuals/Pytest.astro';
+import { project } from '../../data/projects';
+import { GITHUB } from '../../data/profile';
+
+const kadrradar = project('kadrradar'), chat = project('chat'), barber = project('barbershop'), emi = project('emi');
+const magcool = project('magcool'), weather = project('weather'), final = project('final'), sikayetvar = project('sikayetvar');
+const qaRepos = ['Seleniumtask', 'Cross-testing', 'ApiTesting', 'Interface-Testing', 'Reddit-Pytest', 'Pytest_App_Testing', 'Html-Report'];
+---
+<section class="sec" id="projects">
+  <div class="wrap">
+    <SectionHead title="nProj">
+      <p class="rv" style="--d:.1s"><Text k="projP" /><Text class="note" k="illus" /></p>
+    </SectionHead>
+    <div class="bento">
+      <ProjectCard size="f" kicker={{ k: 'krK' }} title={kadrradar.n} desc="krD" points="krL"
+        chips={['Python', 'FastAPI', 'scikit-learn', 'XGBoost', 'SHAP', 'pandas', 'SQLAlchemy', 'React', 'Recharts', 'Tailwind CSS']}
+        code={kadrradar.code}><KadrRadar /></ProjectCard>
+
+      <ProjectCard size="t" delay=".1s" live kicker="Real-time · Full stack" title={chat.n} desc="chD" points="chL"
+        chips={['React', 'Vite', 'Node.js', 'Express', 'Socket.IO', 'WebRTC', 'SQLite', 'Web Push', 'JWT']}
+        demo={chat.demo} code={chat.code}><ChatApp /></ProjectCard>
+
+      <ProjectCard size="h" live kicker={{ k: 'bbK' }} title={barber.n} desc="bbD" points="bbL"
+        chips={['React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Node.js', 'Express', 'SQLite', 'Stripe', 'Nodemailer']}
+        demo={barber.demo} code={barber.code}><BarberShop /></ProjectCard>
+
+      <ProjectCard size="h" delay=".1s" vis="emv" live kicker={{ k: 'emK' }} title={emi.n} desc="emD"
+        chips={['Python', 'Streamlit', { k: 'sMod' }]}
+        demo={emi.demo} code={emi.code}><EmiShielding /></ProjectCard>
+
+      <ProjectCard vis="cv" kicker={{ k: 'mgK' }} title={magcool.n} desc="mgD"
+        chips={['Python', { k: 'sDA' }, { k: 'sVis' }]}
+        caseStudy code={magcool.code}><MagCool /></ProjectCard>
+
+      <ProjectCard delay=".1s" vis="cv" live kicker="Next.js · API" title={weather.n} desc="wtD"
+        chips={['Next.js', 'TypeScript', 'React Query', 'Tailwind CSS']}
+        demo={weather.demo} code={weather.code}><Weather /></ProjectCard>
+
+      <ProjectCard delay=".2s" vis="cdv" kicker="C# · Full stack" title={final.n} desc="fpD"
+        chips={['C#', 'HTML/CSS', 'JavaScript']}
+        code={final.code}><CodeWindow /></ProjectCard>
+
+      <ProjectCard size="h" vis="svv" kicker="Next.js · UI" title={sikayetvar.n} desc="svD"
+        chips={['Next.js', 'TypeScript']}
+        code={sikayetvar.code}><div class="feed" id="feed" aria-hidden="true"></div></ProjectCard>
+
+      <ProjectCard size="h" delay=".1s" vis="tmv" kicker={{ k: 'qaK' }} title={{ k: 'qaH' }} desc="qaD"
+        chips={qaRepos.map((r) => ({ href: `${GITHUB}/${r}`, label: r }))}><Pytest /></ProjectCard>
+    </div>
+  </div>
+</section>

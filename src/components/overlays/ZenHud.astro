@@ -1,0 +1,9 @@
+---
+// Zen mode: a drag/zoom layer over the particles and the shape picker.
+import { en, enHtml } from '../../i18n';
+---
+<div class="zlay" id="zlay" aria-hidden="true" hidden></div>
+<div class="zhud" id="zhud" role="region" aria-label={en.aZenR} data-ka="aZenR" hidden>
+  <div class="zh-row" id="zsh" role="group" aria-label={en.aShapes} data-ka="aShapes"></div>
+  <div class="zh-row"><p class="zh-tip" data-k="zTip" set:html={enHtml('zTip')}></p><button type="button" class="zh-x" id="zx"><span data-k="zExit" set:html={enHtml('zExit')}></span><kbd aria-hidden="true">Esc</kbd></button></div>
+</div>

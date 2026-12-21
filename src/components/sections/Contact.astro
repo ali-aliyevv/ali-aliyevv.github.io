@@ -1,0 +1,26 @@
+---
+// Contact: the "HELLO" particle text forms over the slot; the rows copy, link and open the CV.
+import Text from '../Text.astro';
+import { CV_FILE, GITHUB, GITHUB_USER, LINKEDIN, MAIL, PHONE, PHONE_DISPLAY } from '../../data/profile';
+---
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="slot" id="slot" aria-hidden="true"></div>
+    <div class="cgrid">
+      <div class="cleft">
+        <Text as="h2" class="big rv" k="conH" data-scr />
+        <Text as="p" class="rv" style="--d:.1s" k="conP" />
+        <a class="mail mag rv" style="--d:.2s" href={`mailto:${MAIL}`}>{MAIL}<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </div>
+      <div class="crows rv" style="--d:.15s">
+        <div class="crow"><svg aria-hidden="true"><use href="#i-mail"/></svg><div><small>Email</small><a href={`mailto:${MAIL}`}>{MAIL}</a></div><Text as="button" class="copy" type="button" data-copy={MAIL} k="copy" /></div>
+        <div class="crow"><svg aria-hidden="true"><use href="#i-ph"/></svg><div><Text as="small" k="cPh" /><a href={`tel:${PHONE}`}>{PHONE_DISPLAY}</a></div><Text as="button" class="copy" type="button" data-copy={PHONE} k="copy" /></div>
+        <a class="crow" href={LINKEDIN} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-in"/></svg><div><small>LinkedIn</small><span>Əli Əliyev</span></div><svg class="ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="crow" href={GITHUB} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg><div><small>GitHub</small><span>{GITHUB_USER}</span></div><svg class="ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="crow cvx" href={CV_FILE} download hidden><svg aria-hidden="true"><use href="#i-dl"/></svg><div><small>CV</small><Text k="cvR" /></div><svg class="ext" aria-hidden="true"><use href="#i-dl"/></svg></a>
+        <div class="crow"><svg aria-hidden="true"><use href="#i-print"/></svg><div><Text as="small" k="cvGS" /><Text k="cvGT" /></div><Text as="button" class="cbtn" type="button" data-act="cv" k="cvGB" /></div>
+        <div class="crow"><svg aria-hidden="true"><use href="#i-clk"/></svg><div><Text as="small" k="time" /><span><span id="clock">--:--:--</span> · GMT+4</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>

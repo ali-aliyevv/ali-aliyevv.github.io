@@ -1,0 +1,12 @@
+/* glass cards with a pointer-following glow */
+.card{position:relative;isolation:isolate;padding:clamp(20px,2.4vw,28px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(16,20,34,.84),rgba(9,11,20,.88));transition:transform .7s var(--ease),border-color .4s}
+.card.mv{transition:transform .12s linear,border-color .4s}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(520px circle at var(--mx,50%) var(--my,0%),rgba(143,211,255,.1),transparent 45%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card::after{content:"";position:absolute;inset:-1px;padding:1px;border-radius:inherit;background:radial-gradient(380px circle at var(--mx,50%) var(--my,0%),rgba(143,211,255,.8),rgba(255,122,61,.4) 30%,transparent 55%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover::before,.card:hover::after{opacity:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.chips span,.chips a{padding:5px 10px;border:1px solid var(--line);border-radius:8px;background:rgba(143,211,255,.05);color:#bfe6ff;font:500 13px var(--fm);text-decoration:none;transition:border-color .3s,background .3s}
+.chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px}
+.chips a:hover{border-color:var(--ice);background:rgba(143,211,255,.12)}
+.when{color:var(--ember);font:500 13px var(--fm)}
+.co{color:var(--ice);font-size:15px;font-weight:500}

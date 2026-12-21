@@ -1,0 +1,15 @@
+/* zen mode: particle playground */
+.hero,.mqw,main,.foot{transition:opacity .6s var(--ease),visibility .6s}
+.zen .nav,.zen .hero,.zen .mqw,.zen main,.zen .foot,.zen .prog,.zen .spot{opacity:0;visibility:hidden}
+.zlay{position:fixed;inset:0;z-index:60;cursor:grab;touch-action:none}
+.zlay.dr{cursor:grabbing}
+.zhud{position:fixed;left:50%;bottom:16px;z-index:65;display:grid;gap:10px;width:min(980px,calc(100% - 24px));padding:12px;border:1px solid var(--line);border-radius:20px;background:rgba(7,9,16,.74);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);translate:-50% 0;animation:zin .6s var(--ease) .1s both}
+@keyframes zin{from{opacity:0;translate:-50% 24px}}
+.zh-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#zsh{flex-wrap:nowrap;margin:-6px;padding:6px;overflow-x:auto;scrollbar-width:none}
+#zsh::-webkit-scrollbar{display:none}
+.zhud button{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:12px;background:rgba(12,15,27,.6);color:var(--mute);font:600 14px var(--fb);cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.zhud button:hover{border-color:rgba(143,211,255,.45);color:var(--ink)}
+.zhud button[aria-pressed=true]{border-color:rgba(143,211,255,.55);background:rgba(143,211,255,.12);color:var(--ink)}
+.zh-tip{flex:1;color:var(--mute);font-size:14px}
+.zh-x{margin-left:auto}

@@ -1,0 +1,27 @@
+---
+// Work timeline. A beam grows down the line as you scroll and lights each node it passes.
+import SectionHead from './SectionHead.astro';
+import Text from '../Text.astro';
+import { jobs } from '../../data/resume';
+---
+<section class="sec" id="experience">
+  <div class="wrap">
+    <SectionHead title="nExp">
+      <Text as="p" class="rv" style="--d:.1s" k="expP" />
+    </SectionHead>
+    <div class="tlw">
+      <div class="beam" aria-hidden="true"></div>
+      <div class="tl">
+        {jobs.map((j) => (
+          <article class="ti rv"><span class="node" aria-hidden="true"></span><div class="card tilt">
+            <Text as="div" class="when" k={j.when} />
+            <Text as="h3" v={j.role} />
+            <div class="co">{j.company}</div>
+            <Text as="p" k={j.desc} />
+            <div class="chips">{j.chips.map((c) => <Text v={c} />)}</div>
+          </div></article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

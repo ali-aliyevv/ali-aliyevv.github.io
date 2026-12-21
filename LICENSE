@@ -14,7 +14,7 @@ To ask for permission, write to alialiyeev.3@gmail.com.
 
 Third-party components are not covered by this notice and keep their own
 licenses:
-- three.js, loaded from cdnjs: MIT License
+- three.js, bundled into the site's JavaScript: MIT License
 - Inter, JetBrains Mono and Unbounded fonts, loaded from Google Fonts:
   SIL Open Font License 1.1
 - Weather data from Open-Meteo.com: CC BY 4.0

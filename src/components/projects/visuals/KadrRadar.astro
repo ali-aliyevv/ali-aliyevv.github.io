@@ -1,0 +1,30 @@
+---
+// Radar sweep over employees, with SHAP-style feature contributions.
+import { enHtml } from '../../../i18n';
+---
+<div class="kv">
+  <div class="kst"><span><b>1,470</b> <span data-k="krE" set:html={enHtml('krE')}></span></span><span><b>~16%</b> <span data-k="krA" set:html={enHtml('krA')}></span></span><span data-k="krDS" set:html={enHtml('krDS')}></span></div>
+  <svg viewBox="0 0 300 300" aria-hidden="true">
+    <defs><linearGradient id="krS" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8fd3ff" stop-opacity=".5"/><stop offset="1" stop-color="#8fd3ff" stop-opacity="0"/></linearGradient></defs>
+    <circle class="rd" cx="150" cy="150" r="130"/><circle class="rd" cx="150" cy="150" r="86"/><circle class="rd" cx="150" cy="150" r="43"/>
+    <circle cx="150" cy="150" r="138" fill="none" stroke="rgba(143,211,255,.3)" stroke-width="6" stroke-dasharray="1 13.45"/>
+    <path class="rd" d="M20 150H280M150 20V280"/>
+    <g class="sw"><path d="M150 150 280 150A130 130 0 0 0 262.6 85Z" fill="url(#krS)"/><path d="M150 150H280" stroke="#8fd3ff" stroke-width="1.5"/></g>
+    <circle class="bl hi" cx="241.2" cy="183.2" r="6" style="animation-delay:.22s"/>
+    <circle class="bl" cx="164" cy="202.2" r="4" style="animation-delay:.83s"/>
+    <circle class="bl hi" cx="80.6" cy="232.7" r="6" style="animation-delay:1.44s"/>
+    <circle class="bl" cx="78.6" cy="124" r="4" style="animation-delay:2.22s"/>
+    <circle class="bl" cx="111.4" cy="43.8" r="4" style="animation-delay:2.78s"/>
+    <circle class="bl hi" cx="171.5" cy="112.8" r="6" style="animation-delay:3.33s"/>
+    <circle class="bl" cx="236.5" cy="118.5" r="4" style="animation-delay:3.78s"/>
+    <circle cx="150" cy="150" r="4" fill="#eef2ff"/>
+  </svg>
+  <div class="shap">
+    <b data-k="krW" set:html={enHtml('krW')}></b>
+    <div class="sv2"><span>OverTime</span><em>+0.21</em><u><i class="p" style="--w:1"></i></u></div>
+    <div class="sv2"><span>JobSatisfaction</span><em>+0.12</em><u><i class="p" style="--w:.57;--dl:.12s"></i></u></div>
+    <div class="sv2"><span>MonthlyIncome</span><em class="n">−0.09</em><u><i class="n" style="--w:.43;--dl:.24s"></i></u></div>
+    <div class="sv2"><span>YearsAtCompany</span><em class="n">−0.06</em><u><i class="n" style="--w:.29;--dl:.36s"></i></u></div>
+    <div class="sv2"><span>DistanceFromHome</span><em>+0.05</em><u><i class="p" style="--w:.24;--dl:.48s"></i></u></div>
+  </div>
+</div>

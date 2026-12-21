@@ -1,0 +1,12 @@
+---
+// Ctrl/⌘ K command palette.
+import { en, enHtml } from '../../i18n';
+---
+<div class="cmdk" id="cmdk" role="dialog" aria-modal="true" aria-label={en.aCmdD} data-ka="aCmdD" hidden>
+  <div class="ck-bg" data-x></div>
+  <div class="ck-box">
+    <div class="ck-in"><svg aria-hidden="true"><use href="#i-cmd"/></svg><input id="ckq" type="text" role="combobox" aria-expanded="true" aria-controls="ckl" aria-autocomplete="list" autocomplete="off" spellcheck="false" aria-label={en.aSearch} data-ka="aSearch"><kbd aria-hidden="true">Esc</kbd></div>
+    <ul class="ck-list" id="ckl" role="listbox" aria-label={en.mCmd} data-ka="mCmd"></ul>
+    <div class="ck-f" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> <span data-k="ckNav" set:html={enHtml('ckNav')}></span></span><span><kbd>↵</kbd> <span data-k="ckRun" set:html={enHtml('ckRun')}></span></span><span><kbd>Esc</kbd> <span data-k="ckEsc" set:html={enHtml('ckEsc')}></span></span></div>
+  </div>
+</div>

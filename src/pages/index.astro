@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import IconSprite from '../components/IconSprite.astro';
+import Text from '../components/Text.astro';
+import Intro from '../components/Intro.astro';
+import Backdrop from '../components/Backdrop.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Experience from '../components/sections/Experience.astro';
+import Projects from '../components/sections/Projects.astro';
+import CaseStudy from '../components/sections/CaseStudy.astro';
+import Skills from '../components/sections/Skills.astro';
+import Education from '../components/sections/Education.astro';
+import Contact from '../components/sections/Contact.astro';
+import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/overlays/CommandPalette.astro';
+import Terminal from '../components/overlays/Terminal.astro';
+import ZenHud from '../components/overlays/ZenHud.astro';
+import Tour from '../components/overlays/Tour.astro';
+import ResumeModal from '../components/overlays/ResumeModal.astro';
+import Assistant from '../components/overlays/Assistant.astro';
+---
+<Base>
+  <IconSprite />
+  <Text as="a" class="skip" href="#main" k="skip" />
+  <Intro />
+  <Backdrop />
+  <Nav />
+  <Hero />
+  <div class="mqw"><div class="mq" aria-hidden="true"></div></div>
+  <main id="main">
+    <Experience />
+    <Projects />
+    <CaseStudy />
+    <Skills />
+    <Education />
+    <Contact />
+  </main>
+  <Footer />
+  <CommandPalette />
+  <Terminal />
+  <ZenHud />
+  <Tour />
+  <ResumeModal />
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <Assistant />
+  <script src="../scripts/main.ts"></script>
+</Base>

@@ -1,0 +1,29 @@
+{
+  "name": "ali-aliyevv.github.io",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Ali Aliyev's personal portfolio, built with Astro, TypeScript and three.js",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "verify": "npm run check && npm run test && npm run build"
+  },
+  "dependencies": {
+    "astro": "^7.5.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/three": "^0.187.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

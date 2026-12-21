@@ -1,0 +1,42 @@
+---
+import '../styles/global.css';
+import { SITE_URL } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** a page that should not be indexed, such as the 404 page */
+  noindex?: boolean;
+}
+
+const {
+  title = 'Ali Aliyev',
+  description = 'Ali Aliyev — Data Analyst and Frontend Developer in Baku. SQL, Python, Qlik Sense, Tableau, Power BI, React and Next.js.',
+  noindex = false,
+} = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="claude:search" content="A futuristic personal portfolio for a data analyst and frontend developer, in English and Azerbaijani. Visitors scroll a 3D particle field that morphs from a glowing sphere into a data landscape, a bar chart, a galaxy, a knot and a greeting, past a work timeline, animated project cards, skills, education and contact details. A command palette, a hidden terminal with playful commands, a zen particle playground and optional sound add play. Deep space look with ice-blue light and orange accents, like a sci-fi resume.">
+<meta name="description" content={description}>
+<meta name="theme-color" content="#05060b">
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={SITE_URL}>}
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ali Aliyev — Data Analyst &amp; Frontend Developer">
+<meta property="og:description" content="Data analytics, BI dashboards, machine learning and web apps.">
+<meta property="og:url" content={SITE_URL}>
+<meta property="og:image" content={`${SITE_URL}og.jpg`}>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@300..800&display=swap" rel="stylesheet">
+</head>
+<body>
+<slot />
+</body>
+</html>

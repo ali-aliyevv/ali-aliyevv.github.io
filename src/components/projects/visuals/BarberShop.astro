@@ -1,0 +1,11 @@
+---
+// Booking calendar (filled by scripts) and a revenue chart.
+import { enHtml } from '../../../i18n';
+---
+<div class="bbv" aria-hidden="true">
+  <div class="cal"><b data-k="week" set:html={enHtml('week')}></b>
+    <div class="cdays"><span data-k="d1" set:html={enHtml('d1')}></span><span data-k="d2" set:html={enHtml('d2')}></span><span data-k="d3" set:html={enHtml('d3')}></span><span data-k="d4" set:html={enHtml('d4')}></span><span data-k="d5" set:html={enHtml('d5')}></span><span data-k="d6" set:html={enHtml('d6')}></span><span data-k="d7" set:html={enHtml('d7')}></span></div>
+    <div class="cg" id="cal"></div>
+  </div>
+  <div class="rev"><b data-k="rev" set:html={enHtml('rev')}></b><div class="rb"><i style="--h:.42;--n:0"></i><i style="--h:.58;--n:1"></i><i style="--h:.5;--n:2"></i><i style="--h:.72;--n:3"></i><i style="--h:.64;--n:4"></i><i style="--h:.9;--n:5"></i></div></div>
+</div>

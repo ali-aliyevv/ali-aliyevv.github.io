@@ -1,0 +1,14 @@
+---
+// Section heading: a scrambling title on the left, a lede on the right (passed as the slot).
+import Text from '../Text.astro';
+import type { PageKey } from '../../i18n/types';
+
+interface Props {
+  title: PageKey;
+}
+const { title } = Astro.props;
+---
+<div class="sh">
+  <Text as="h2" class="rv" k={title} data-scr />
+  <slot />
+</div>

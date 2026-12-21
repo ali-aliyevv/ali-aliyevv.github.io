@@ -1,0 +1,40 @@
+---
+// MagCool Pro case study. The charts, tiles and table are built by scripts/features/case-study.
+import { en, enHtml } from '../../i18n';
+---
+<section class="sec" id="story">
+  <div class="wrap">
+    <div class="sh">
+      <h2 class="rv" data-k="nStory" data-scr set:html={enHtml('nStory')}></h2>
+      <p class="rv" style="--d:.1s"><span data-k="stP" set:html={enHtml('stP')}></span><span class="note" data-k="stN" set:html={enHtml('stN')}></span></p>
+    </div>
+    <div class="stc" role="group" aria-label={en.aStIn} data-ka="aStIn">
+      <label class="rng"><span class="rl" data-k="stB" set:html={enHtml('stB')}></span><input type="range" id="stB" min="0.2" max="3" step="0.1" value="1.5"><output id="stBo" for="stB">1.5 T</output></label>
+      <label class="rng"><span class="rl" data-k="stT" set:html={enHtml('stT')}></span><input type="range" id="stT" min="250" max="360" step="1" value="300"><output id="stTo" for="stT">300 K · 27 °C</output></label>
+      <button type="button" class="srst" id="stR"><svg aria-hidden="true"><use href="#i-redo"/></svg><span data-k="stR" set:html={enHtml('stR')}></span></button>
+    </div>
+    <div class="chap" id="ch1">
+      <div class="cht rv"><span class="kick">01 · <span data-k="c1k" set:html={enHtml('c1k')}></span></span><h3 data-k="c1h" set:html={enHtml('c1h')}></h3><p data-k="c1p" set:html={enHtml('c1p')}></p></div>
+      <div class="sm" id="sm"></div>
+      <p class="cap" data-k="c1c" set:html={enHtml('c1c')}></p>
+    </div>
+    <div class="chap cg2" id="ch2">
+      <div class="cht rv"><span class="kick">02 · <span data-k="c2k" set:html={enHtml('c2k')}></span></span><h3 data-k="c2h" set:html={enHtml('c2h')}></h3><p data-k="c2p" set:html={enHtml('c2p')}></p>
+        <div class="seg" id="stSeg" role="group" aria-label={en.aMode} data-ka="aMode"><button type="button" data-m="bal" aria-pressed="true" data-k="mBal" set:html={enHtml('mBal')}></button><button type="button" data-m="civ" aria-pressed="false" data-k="mCiv" set:html={enHtml('mCiv')}></button><button type="button" data-m="mil" aria-pressed="false" data-k="mMil" set:html={enHtml('mMil')}></button></div>
+        <p class="wts" id="wts"></p>
+      </div>
+      <div class="bx"><div class="bch" id="b2"></div></div>
+    </div>
+    <div class="chap cg2" id="ch3">
+      <div class="cht rv"><span class="kick">03 · <span data-k="c3k" set:html={enHtml('c3k')}></span></span><h3 data-k="c3h" set:html={enHtml('c3h')}></h3><p data-k="c3p" set:html={enHtml('c3p')}></p></div>
+      <div class="bx"><div class="bch" id="b3"></div></div>
+    </div>
+    <div class="chap" id="ch4">
+      <div class="cht rv"><span class="kick">04 · <span data-k="c4k" set:html={enHtml('c4k')}></span></span><h3 data-k="c4h" set:html={enHtml('c4h')}></h3></div>
+      <div class="vt" id="vt"></div>
+      <p class="ins" data-k="c4i" set:html={enHtml('c4i')}></p>
+      <details class="dt"><summary data-k="c4t" set:html={enHtml('c4t')}></summary><div class="tw2"><table id="stTab"></table></div></details>
+      <p class="src"><span data-k="c4s" set:html={enHtml('c4s')}></span> <a href="https://github.com/ali-aliyevv/MagCool-Pro" target="_blank" rel="noopener">MagCool Pro · GitHub ↗</a></p>
+    </div>
+  </div>
+</section>

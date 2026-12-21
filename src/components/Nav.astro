@@ -1,0 +1,34 @@
+---
+// Floating nav bar with the tool buttons and language switch, and the full-screen mobile menu.
+import Text from './Text.astro';
+import { en } from '../i18n';
+import { navLinks, menuLinks } from '../data/sections';
+---
+<nav class="nav" aria-label="Main">
+  <a class="logo" href="#top"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="1" y="1" width="62" height="62" rx="16" fill="#0b0f1b" stroke="rgba(143,211,255,.35)"/><path d="M14 45 25 19l11 26M18 36h14" fill="none" stroke="#8fd3ff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 45 41 19l11 26M34 36h14" fill="none" stroke="#ff7a3d" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ali Aliyev</span></a>
+  <div class="links">
+    <span class="ind" aria-hidden="true"></span>
+    {navLinks.map((l) => <Text as="a" href={`#${l.id}`} k={l.k} />)}
+  </div>
+  <div class="tools">
+    <button type="button" class="tb" id="ckb" aria-haspopup="dialog" aria-controls="cmdk" aria-label={en.aCmd} data-ka="aCmd"><svg aria-hidden="true"><use href="#i-cmd"/></svg><kbd class="kk" aria-hidden="true">Ctrl K</kbd></button>
+    <button type="button" class="tb" id="znb" aria-label={en.aZen} data-ka="aZen"><svg aria-hidden="true"><use href="#i-zen"/></svg></button>
+    <button type="button" class="tb" data-snd aria-pressed="false" aria-label={en.aSnd} data-ka="aSnd"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span></button>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="l-en" aria-pressed="true">EN</button>
+    <button type="button" id="l-az" aria-pressed="false">AZ</button>
+  </div>
+  <Text as="a" class="hire mag" href="#contact" k="hire" />
+  <button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="menu"><span></span><span></span><Text as="b" class="sr" k="menu" /></button>
+</nav>
+<div class="menu" id="menu">
+  {menuLinks.map((l, i) => <Text as="a" href={`#${l.id}`} style={`--i:${i}`} k={l.k} />)}
+  <div class="mtools" style={`--i:${menuLinks.length}`}>
+    <button type="button" data-act="tour"><svg aria-hidden="true"><use href="#i-play"/></svg><Text k="mTour" /></button>
+    <button type="button" data-act="cmdk"><svg aria-hidden="true"><use href="#i-cmd"/></svg><Text k="mCmd" /></button>
+    <button type="button" data-act="term"><svg aria-hidden="true"><use href="#i-term"/></svg><Text k="mTerm" /></button>
+    <button type="button" data-act="zen"><svg aria-hidden="true"><use href="#i-zen"/></svg><Text k="mZen" /></button>
+    <button type="button" data-snd aria-pressed="false"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><Text k="mSnd" /></button>
+  </div>
+</div>

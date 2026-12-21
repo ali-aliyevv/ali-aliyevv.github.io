@@ -1,0 +1,15 @@
+---
+// One-page CV generated from the page, with print to PDF.
+import { en, enHtml } from '../../i18n';
+---
+<div class="cvm" id="cvm" role="dialog" aria-modal="true" aria-labelledby="cvmT" hidden>
+  <div class="cvm-bg" data-x></div>
+  <div class="cvm-box">
+    <div class="cvm-bar"><b id="cvmT" data-k="cvT" set:html={enHtml('cvT')}></b>
+      <div class="lang" role="group" aria-label={en.aCvL} data-ka="aCvL"><button type="button" data-cl="en" aria-pressed="true">EN</button><button type="button" data-cl="az" aria-pressed="false">AZ</button></div>
+      <button type="button" class="btn pri bsm" id="cvPrint"><svg aria-hidden="true"><use href="#i-print"/></svg><span data-k="cvPr" set:html={enHtml('cvPr')}></span></button>
+      <button type="button" class="tm-x" id="cvX" aria-label={en.aClose} data-ka="aClose"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="cvm-sc" id="cvsc"><article class="cvdoc" id="cvdoc"></article></div>
+  </div>
+</div>

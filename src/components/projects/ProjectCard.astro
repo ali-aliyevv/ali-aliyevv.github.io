@@ -1,0 +1,48 @@
+---
+// A card in the projects bento: an illustration (the slot) above the write-up and links.
+import Text from '../Text.astro';
+import type { PageKey, Txt } from '../../i18n/types';
+
+/** A chip is a label, or a link to a repository. */
+type Chip = Txt | { readonly href: string; readonly label: string };
+
+interface Props {
+  /** f: feature (4×2), t: tall (2×2), h: half (3×1); default 2×1 */
+  size?: 'f' | 't' | 'h';
+  /** reveal delay, e.g. ".1s" */
+  delay?: string;
+  /** extra class on the illustration box */
+  vis?: string;
+  /** shows the pulsing "Live" badge */
+  live?: boolean;
+  kicker: Txt;
+  title: Txt;
+  desc: PageKey;
+  /** a list key: bullet points */
+  points?: PageKey;
+  chips: readonly Chip[];
+  demo?: string | undefined;
+  code?: string | undefined;
+  /** links to the case study section */
+  caseStudy?: boolean;
+}
+
+const { size, delay, vis, live = false, kicker, title, desc, points, chips, demo, code, caseStudy = false } = Astro.props;
+const isLink = (c: Chip): c is { readonly href: string; readonly label: string } => typeof c === 'object' && 'href' in c;
+---
+<article class:list={['card p', size, 'tilt rv']} style={delay ? `--d:${delay}` : undefined}>
+  <div class:list={['vis', vis]}>
+    {live && <span class="badge"><i></i><Text k="live" /></span>}
+    <slot />
+  </div>
+  <div class="pb">
+    <Text class="kick" v={kicker} />
+    <Text as="h3" v={title} />
+    <Text as="p" class="desc" k={desc} />
+    {points && <Text as="ul" class="pts" k={points} />}
+    <div class="chips">{chips.map((c) => (isLink(c) ? <a href={c.href} target="_blank" rel="noopener">{c.label}</a> : <Text v={c} />))}</div>
+    {(caseStudy || demo || code) && (
+      <div class="lk">{caseStudy && <a class="lv" href="#story"><Text k="csL" /><svg aria-hidden="true"><use href="#i-arr"/></svg></a>}{demo && <a class="lv" href={demo} target="_blank" rel="noopener"><Text k="demo" /><svg aria-hidden="true"><use href="#i-ext"/></svg></a>}{code && <a href={code} target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-gh"/></svg><Text k="code" /></a>}</div>
+    )}
+  </div>
+</article>

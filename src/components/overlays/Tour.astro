@@ -1,0 +1,17 @@
+---
+// The 60-second guided tour bar.
+import { en } from '../../i18n';
+import { MAIL } from '../../data/profile';
+---
+<div class="tour" id="tour" role="region" aria-label={en.aTour} data-ka="aTour" hidden>
+  <div class="tsg" id="tSeg" aria-hidden="true"></div>
+  <div class="trw">
+    <p class="tcap" id="tCap" aria-live="polite"></p>
+    <div class="tctl">
+      <span class="tnum" id="tNum" aria-hidden="true"></span>
+      <span class="tgrp" id="tMain"><button type="button" id="tPrev" aria-label={en.aTPrev} data-ka="aTPrev"><svg aria-hidden="true"><use href="#i-prev"/></svg></button><button type="button" id="tPlay" aria-label="Pause"><svg aria-hidden="true"><use href="#i-pause"/></svg></button><button type="button" id="tNext" aria-label={en.aTNext} data-ka="aTNext"><svg aria-hidden="true"><use href="#i-next"/></svg></button></span>
+      <span class="tgrp" id="tEndW" hidden><a class="pri" id="tMail" href={`mailto:${MAIL}`}>Write an email</a><button type="button" id="tAgain"><svg aria-hidden="true"><use href="#i-redo"/></svg><span id="tAgainL">Replay</span></button></span>
+      <button type="button" id="tX" aria-label={en.aTX} data-ka="aTX"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </div>
+</div>

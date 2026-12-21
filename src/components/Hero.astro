@@ -1,0 +1,53 @@
+---
+// Name, rotating role, call to action, the portrait orb with the live Baku weather HUD, and stats.
+import Text from './Text.astro';
+import type { PageKey } from '../i18n/types';
+import { CV_FILE, GITHUB, LINKEDIN } from '../data/profile';
+
+const tags = [
+  { cls: 't1', label: 'SQL' },
+  { cls: 't2', label: 'Python' },
+  { cls: 't3', label: 'Qlik Sense' },
+  { cls: 't4', label: 'React' },
+];
+
+/** `count` animates up from 0; the repo count is refreshed from the GitHub API on the live site. */
+const stats: { count: number; k: PageKey; id?: string }[] = [
+  { count: 5, k: 'st1' },
+  { count: 24, k: 'st2', id: 'repoN' },
+  { count: 10, k: 'st3' },
+  { count: 4, k: 'st4' },
+];
+---
+<header class="hero" id="top">
+  <div class="hin">
+    <div>
+      <div class="hrow hx"><p class="status"><span class="pulse"></span><Text k="status" /></p><button type="button" class="tourb mag" data-act="tour"><span class="tpl" aria-hidden="true"><svg><use href="#i-play"/></svg></span><Text k="tourB" /></button></div>
+      <h1 class="name"><Text class="l1 hx" style="--hd:.1s" k="n1" data-scr /><Text class="l2 hx" style="--hd:.18s" k="n2" data-scr /></h1>
+      <p class="rot hx" style="--hd:.28s"><Text class="sr" k="role" /><span class="pre" aria-hidden="true">&gt;</span><span id="typed" aria-hidden="true">Data Analyst</span><span class="caret" aria-hidden="true"></span></p>
+      <Text as="p" class="lede hx" style="--hd:.36s" k="lede" />
+      <div class="ctas hx" style="--hd:.44s">
+        <a class="btn pri mag" href="#projects"><Text k="bProj" /><svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+        <Text as="a" class="btn mag" href="#contact" k="bCon" />
+        <a class="btn mag cvx" href={CV_FILE} download hidden><svg aria-hidden="true"><use href="#i-dl"/></svg><span>CV</span></a>
+        <a class="ico mag" href={LINKEDIN} target="_blank" rel="noopener" aria-label="LinkedIn"><svg aria-hidden="true"><use href="#i-in"/></svg></a>
+        <a class="ico mag" href={GITHUB} target="_blank" rel="noopener" aria-label="GitHub"><svg aria-hidden="true"><use href="#i-gh"/></svg></a>
+      </div>
+    </div>
+    <div class="hvis hx" style="--hd:.15s">
+      <div class="orb" id="orb">
+        <svg class="ring" viewBox="0 0 400 400" aria-hidden="true">
+          <g class="r1"><circle cx="200" cy="200" r="194" fill="none" stroke="rgba(143,211,255,.28)" stroke-dasharray="2 7"/></g>
+          <g class="r2"><circle cx="200" cy="200" r="178" fill="none" stroke="rgba(143,211,255,.45)" stroke-width="1.4" stroke-dasharray="140 36 22 36"/><circle cx="200" cy="200" r="164" fill="none" stroke="rgba(143,211,255,.22)" stroke-width="6" stroke-dasharray="1.2 15.97"/></g>
+          <g class="r3"><path d="M200 14a186 186 0 0 1 186 186" fill="none" stroke="#ff7a3d" stroke-width="2" stroke-linecap="round"/><circle cx="386" cy="200" r="4.5" fill="#ff7a3d"/></g>
+        </svg>
+        <div class="ph"><img src="/photo.jpg" alt="Portrait of Ali Aliyev" width="410" height="615" fetchpriority="high"></div>
+        {tags.map((t) => <span class={`tagf ${t.cls}`}><i></i>{t.label}</span>)}
+        <span class="hud"><span>Baku · 40.41°N 49.87°E</span><span class="wx" id="wx" hidden><i class="wxd" aria-hidden="true"></i><span id="wxT"></span><svg class="wxr" id="wxR" aria-hidden="true"><use href="#i-wind"/></svg><span id="wxS"></span></span></span>
+      </div>
+    </div>
+  </div>
+  <div class="stats hx" style="--hd:.55s">
+    {stats.map((s) => <div class="stat"><b data-count={s.count} id={s.id}>{s.count}</b><Text k={s.k} /></div>)}
+  </div>
+</header>

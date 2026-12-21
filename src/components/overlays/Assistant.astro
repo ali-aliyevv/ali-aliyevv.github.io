@@ -1,0 +1,17 @@
+---
+// The portfolio assistant: teaser bubble, chat panel and launcher button.
+---
+<button type="button" class="aib-t" id="ait" tabindex="-1" aria-hidden="true"></button>
+<section class="aib-w" id="aiw" role="dialog" aria-labelledby="aiwT" aria-hidden="true" tabindex="-1">
+  <header class="aib-h">
+    <img class="aib-av" src="/photo.jpg" alt="" width="40" height="40" loading="lazy">
+    <div class="aib-ht"><b id="aiwT">Ali's assistant</b><span><i aria-hidden="true"></i><em id="aiwS">Instant answers about Ali</em></span></div>
+    <button type="button" class="aib-ib" id="air" aria-label="Start over"><svg aria-hidden="true"><use href="#i-redo"/></svg></button>
+    <button type="button" class="aib-ib" id="aix" aria-label="Close"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+  </header>
+  <div class="aib-log" id="aim" role="log" aria-live="polite"></div>
+  <div class="aib-s" id="ais"></div>
+  <form class="aib-f" id="aif" autocomplete="off"><input id="aii" type="text" maxlength="400" enterkeyhint="send" aria-label="Your question"><button type="submit" id="aisb" aria-label="Send"><svg aria-hidden="true"><use href="#i-arr"/></svg></button></form>
+  <p class="aib-n" id="ain"></p>
+</section>
+<button type="button" class="aib-fab" id="aib" aria-expanded="false" aria-controls="aiw"><span class="aib-orb" aria-hidden="true"><svg><use href="#i-star"/></svg></span><span class="aib-lb" id="aibL">Ask AI</span></button>

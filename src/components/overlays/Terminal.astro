@@ -1,0 +1,12 @@
+---
+// The ` terminal.
+import { en } from '../../i18n';
+---
+<div class="term" id="term" role="dialog" aria-modal="true" aria-labelledby="tmT" hidden>
+  <div class="tm-bg" data-x></div>
+  <div class="tm-win">
+    <div class="tm-bar"><span class="tm-dots" aria-hidden="true"><i></i><i></i><i></i></span><b id="tmT">ali@portfolio: ~</b><button type="button" class="tm-x" aria-label={en.aClose} data-ka="aClose"><svg aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="tm-out" id="tmo" role="log" aria-live="polite"></div>
+    <form class="tm-row" id="tmf"><label class="tm-ps" for="tmi">ali@portfolio:~$</label><input id="tmi" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label={en.aTermIn} data-ka="aTermIn"></form>
+  </div>
+</div>

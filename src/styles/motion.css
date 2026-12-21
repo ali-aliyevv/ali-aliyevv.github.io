@@ -1,0 +1,2 @@
+/* reduced motion */
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.intro{display:none}*,*::before,*::after{animation:none!important;transition:none!important}}

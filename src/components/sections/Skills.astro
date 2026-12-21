@@ -1,0 +1,21 @@
+---
+import SectionHead from './SectionHead.astro';
+import Text from '../Text.astro';
+import { skillGroups } from '../../data/resume';
+---
+<section class="sec" id="skills">
+  <div class="wrap">
+    <SectionHead title="nSk">
+      <Text as="p" class="rv" style="--d:.1s" k="skP" />
+    </SectionHead>
+    <div class="skg">
+      {skillGroups.map((g) => (
+        <article class="card ski tilt rv" style={g.delay ? `--d:${g.delay}` : undefined}>
+          <div class="icw"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true" set:html={g.icon} /></div>
+          <Text as="h3" v={g.title} />
+          <div class="chips">{g.chips.map((c) => <Text v={c} />)}</div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

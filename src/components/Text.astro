@@ -1,0 +1,24 @@
+---
+// Renders translatable text. With a dictionary key it emits data-k="key" and the English
+// HTML, which the language switcher later swaps; a plain literal is rendered as text.
+// Pass data-scr to have the text decode through random glyphs when it changes.
+import type { HTMLTag } from 'astro/types';
+import { enHtml, keyOf } from '../i18n';
+import type { PageKey, Txt } from '../i18n/types';
+
+interface Props {
+  /** dictionary key */
+  k?: PageKey;
+  /** literal text or a dictionary key */
+  v?: Txt;
+  /** element to render, span by default */
+  as?: HTMLTag;
+  'data-scr'?: boolean;
+  [attr: string]: unknown;
+}
+
+const { k, v, as: Tag = 'span', 'data-scr': scr, ...attrs } = Astro.props;
+const key = k ?? (v === undefined ? undefined : keyOf(v));
+const scrAttr = scr ? '' : undefined;
+---
+{key ? <Tag {...attrs} data-k={key} data-scr={scrAttr} set:html={enHtml(key)} /> : <Tag {...attrs} data-scr={scrAttr}>{v}</Tag>}
