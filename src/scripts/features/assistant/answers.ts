@@ -1,5 +1,5 @@
 // What the assistant answers, per intent and language. The texts are kept in step with the
-// sections of the page. Generated from the v3 page by gen-answers.mjs, then kept by hand.
+// sections of the page.
 import { KK, RM } from '../../core/env';
 import { lang } from '../../core/i18n';
 import { esc } from '../../core/text';
